@@ -643,7 +643,7 @@
       background: var(--primary);
     }
 
-    /* MINI GAME BOX + 60s TIMER */
+    /* Q&A QUIZ STAGE + 60s TIMER */
     .game-box {
       background: #f8fafc;
       border: 2px solid #e2e8f0;
@@ -706,100 +706,104 @@
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.6px;
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .question-card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 14px 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .question-clue {
+      font-size: 32px;
       margin-bottom: 6px;
+      line-height: 1.2;
     }
 
     .game-prompt {
       font-size: 18px;
       font-weight: 900;
-      margin: 4px 0 12px;
-      min-height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 6px;
+      color: var(--text);
+      line-height: 1.35;
     }
 
-    .pattern-strip {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      background: #ffffff;
-      border: 2px dashed #cbd5e1;
-      border-radius: 16px;
-      padding: 10px;
-      margin-bottom: 12px;
-      font-size: 28px;
-      font-weight: 900;
-    }
-
-    .count-board {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      background: #ffffff;
-      border: 2px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 12px;
-      margin-bottom: 12px;
-      font-size: 26px;
-    }
-
-    .game-tiles {
+    /* BIG KID-FRIENDLY ANSWER TILES (2x2 GRID) */
+    .qa-options-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
     }
 
-    .g-tile {
-      height: 72px;
-      border-radius: 16px;
-      border: 3px solid #e2e8f0;
+    .qa-tile {
+      min-height: 84px;
+      border-radius: 18px;
+      border: 3px solid #cbd5e1;
       background: #ffffff;
-      font-size: 30px;
-      font-weight: 900;
+      padding: 10px 8px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 4px;
       cursor: pointer;
-      box-shadow: 0 3px 0 #cbd5e1;
-      transition: transform 0.15s, background 0.15s;
+      box-shadow: 0 4px 0 #cbd5e1;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s;
     }
 
-    .g-tile.card-back {
-      background: linear-gradient(135deg, #6366f1, #8b5cf6);
-      color: #ffffff;
-      border-color: #4f46e5;
-      font-size: 24px;
+    .qa-tile:active {
+      transform: scale(0.96);
     }
 
-    .g-tile.ok {
+    .qa-tile .opt-icon {
+      font-size: 30px;
+      line-height: 1.1;
+    }
+
+    .qa-tile .opt-text {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .qa-tile.ok {
       background: #d1fae5;
       border-color: var(--success);
-      animation: popScale 0.28s ease;
+      box-shadow: 0 4px 0 #059669;
+      animation: popScale 0.3s ease;
     }
 
-    .g-tile.no {
+    .qa-tile.ok .opt-text {
+      color: #065f46;
+    }
+
+    .qa-tile.no {
       background: #fee2e2;
       border-color: var(--danger);
-      animation: shakeTile 0.3s ease;
+      box-shadow: 0 4px 0 #dc2626;
+      animation: shakeTile 0.32s ease;
+    }
+
+    .qa-tile.no .opt-text {
+      color: #991b1b;
     }
 
     @keyframes popScale {
       0% { transform: scale(1); }
-      50% { transform: scale(1.1); }
+      50% { transform: scale(1.07); }
       100% { transform: scale(1); }
     }
 
     @keyframes shakeTile {
       0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-5px); }
-      75% { transform: translateX(5px); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
     }
 
     /* LEVEL CELEBRATION & TIME-UP OVERLAY */
@@ -1058,7 +1062,10 @@
   <div id="splashScreen">
     <div class="splash-top-brand">
       <div class="splash-icon-frame">
-        <img src="icon.png" alt="StarQuest Kids Icon" onerror="this.style.display='none'; this.parentElement.textContent='⭐';" />
+        <img src="icon.png" alt="StarQuest Kids Icon"
+             onload="this.style.display='block'; document.getElementById('splashFallbackStar').style.display='none';"
+             onerror="this.style.display='none'; document.getElementById('splashFallbackStar').style.display='flex';" />
+        <div id="splashFallbackStar" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:44px;background:linear-gradient(135deg,#f59e0b,#ec4899);">⭐</div>
       </div>
       <div class="splash-title">StarQuest Kids</div>
     </div>
@@ -1150,7 +1157,7 @@
     <!-- Main Body -->
     <main class="screen-body">
 
-      <!-- PLAY TAB: 20 LEVELS PER PAGE + DOTS + 60s CHALLENGES -->
+      <!-- PLAY TAB: 20 LEVELS PER PAGE + DOTS + 60s Q&A -->
       <section id="playPanel" class="tab-panel active">
         <div id="levelMapContainer">
           <div class="page-header-row">
@@ -1169,22 +1176,26 @@
           <div class="pagination-dots" id="paginationDots"></div>
         </div>
 
-        <!-- Active 60-Second Mini-Game Stage -->
+        <!-- Active 60-Second English Question & Answer Stage -->
         <div id="miniGameStage" class="game-box" style="display: none;">
           <div class="game-meta">
             <span id="activeLevelLabel">Level 1</span>
             <span class="timer-pill" id="levelTimerText">⏱️ 60s</span>
-            <span id="activeStepLabel">Round 1 / 3</span>
+            <span id="activeStepLabel">Question 1 / 3</span>
           </div>
 
           <div class="timer-bar-track">
             <div class="timer-bar-fill" id="levelTimerBar"></div>
           </div>
 
-          <div class="game-type-badge" id="gameTypeBadge">Odd One Out</div>
-          <div class="game-prompt" id="activeGamePrompt">Find the odd one!</div>
-          <div id="extraVisualStage"></div>
-          <div class="game-tiles" id="activeGameTiles"></div>
+          <div class="game-type-badge" id="gameCategoryBadge">Animals</div>
+
+          <div class="question-card">
+            <div class="question-clue" id="questionClueEmoji">🦁</div>
+            <div class="game-prompt" id="activeGamePrompt">Which animal is the King of the Jungle?</div>
+          </div>
+
+          <div class="qa-options-grid" id="qaOptionsGrid"></div>
 
           <button type="button" class="btn btn-sm" style="margin-top: 14px; background: #e2e8f0; width: 100%;" onclick="closeMiniGame()">
             ⬅ Back to Levels
@@ -1302,13 +1313,275 @@
     { id: "f4", emoji: "🌺", name: "Hibiscus", cat: "flower" }
   ];
 
-  const ITEM_GROUPS = {
-    animals: ["🦁", "🐶", "🐱", "🐼", "🐸", "🦊", "🐰", "🐨"],
-    fruits: ["🍎", "🍌", "🍓", "🍉", "🍇", "🍍", "🍒", "🍊"],
-    space: ["🚀", "🛸", "🪐", "🌟", "☄️", "🌕", "🛰️", "🔭"],
-    vehicles: ["🚗", "🚒", "🚜", "✈️", "🚁", "🚂", "⛵", "🚲"],
-    flowers: ["🌸", "🌻", "🌷", "🌺", "🌹", "🌼", "🍀", "🌿"]
-  };
+  // ==========================================
+  // ENGLISH QUESTION & ANSWER BANK (EASY TO EDIT!)
+  // ==========================================
+  const QUESTIONS_BANK = [
+    {
+      cat: "Animals",
+      clue: "🐾",
+      q: "Which animal says 'Meow'?",
+      options: [
+        { icon: "🐱", text: "Cat", correct: true },
+        { icon: "🐶", text: "Dog", correct: false },
+        { icon: "🐄", text: "Cow", correct: false },
+        { icon: "🦆", text: "Duck", correct: false }
+      ]
+    },
+    {
+      cat: "Animals",
+      clue: "👑",
+      q: "Which animal is called the King of the Jungle?",
+      options: [
+        { icon: "🦁", text: "Lion", correct: true },
+        { icon: "🐰", text: "Rabbit", correct: false },
+        { icon: "🐸", text: "Frog", correct: false },
+        { icon: "🐑", text: "Sheep", correct: false }
+      ]
+    },
+    {
+      cat: "Fruits",
+      clue: "🍌",
+      q: "What color is a ripe banana?",
+      options: [
+        { icon: "💛", text: "Yellow", correct: true },
+        { icon: "💙", text: "Blue", correct: false },
+        { icon: "💜", text: "Purple", correct: false },
+        { icon: "🖤", text: "Black", correct: false }
+      ]
+    },
+    {
+      cat: "Space",
+      clue: "☀️",
+      q: "What shines bright in the sky during the day?",
+      options: [
+        { icon: "☀️", text: "The Sun", correct: true },
+        { icon: "🌙", text: "The Moon", correct: false },
+        { icon: "❄️", text: "Snowflake", correct: false },
+        { icon: "🕯️", text: "Candle", correct: false }
+      ]
+    },
+    {
+      cat: "Counting",
+      clue: "⭐ ⭐ ⭐ ⭐",
+      q: "How many stars do you see above?",
+      options: [
+        { icon: "4️⃣", text: "4 Stars", correct: true },
+        { icon: "2️⃣", text: "2 Stars", correct: false },
+        { icon: "6️⃣", text: "6 Stars", correct: false },
+        { icon: "7️⃣", text: "7 Stars", correct: false }
+      ]
+    },
+    {
+      cat: "Vehicles",
+      clue: "☁️",
+      q: "Which vehicle flies high in the sky?",
+      options: [
+        { icon: "✈️", text: "Airplane", correct: true },
+        { icon: "🚌", text: "School Bus", correct: false },
+        { icon: "🚢", text: "Ship", correct: false },
+        { icon: "🚲", text: "Bicycle", correct: false }
+      ]
+    },
+    {
+      cat: "Animals",
+      clue: "🌊",
+      q: "Which animal lives in water and swims with fins?",
+      options: [
+        { icon: "🐠", text: "Fish", correct: true },
+        { icon: "🐒", text: "Monkey", correct: false },
+        { icon: "🐎", text: "Horse", correct: false },
+        { icon: "🐔", text: "Hen", correct: false }
+      ]
+    },
+    {
+      cat: "Nature",
+      clue: "🌈",
+      q: "How many colors are in a rainbow?",
+      options: [
+        { icon: "7️⃣", text: "7 Colors", correct: true },
+        { icon: "2️⃣", text: "2 Colors", correct: false },
+        { icon: "1️⃣", text: "1 Color", correct: false },
+        { icon: "1️⃣0️⃣", text: "10 Colors", correct: false }
+      ]
+    },
+    {
+      cat: "Fruits",
+      clue: "🍓",
+      q: "Which one of these is a sweet fruit?",
+      options: [
+        { icon: "🍎", text: "Apple", correct: true },
+        { icon: "🥕", text: "Carrot", correct: false },
+        { icon: "🥦", text: "Broccoli", correct: false },
+        { icon: "🥔", text: "Potato", correct: false }
+      ]
+    },
+    {
+      cat: "Animals",
+      clue: "🐘",
+      q: "Which land animal has a long trunk and big ears?",
+      options: [
+        { icon: "🐘", text: "Elephant", correct: true },
+        { icon: "🦒", text: "Giraffe", correct: false },
+        { icon: "🦓", text: "Zebra", correct: false },
+        { icon: "🐢", text: "Turtle", correct: false }
+      ]
+    },
+    {
+      cat: "Colors",
+      clue: "🌿",
+      q: "What color are most tree leaves?",
+      options: [
+        { icon: "💚", text: "Green", correct: true },
+        { icon: "🩷", text: "Pink", correct: false },
+        { icon: "🧡", text: "Orange", correct: false },
+        { icon: "🤍", text: "White", correct: false }
+      ]
+    },
+    {
+      cat: "Numbers",
+      clue: "🔢",
+      q: "What is 3 + 2?",
+      options: [
+        { icon: "5️⃣", text: "5", correct: true },
+        { icon: "4️⃣", text: "4", correct: false },
+        { icon: "6️⃣", text: "6", correct: false },
+        { icon: "7️⃣", text: "7", correct: false }
+      ]
+    },
+    {
+      cat: "Animals",
+      clue: "🍯",
+      q: "Which insect makes sweet honey?",
+      options: [
+        { icon: "🐝", text: "Honeybee", correct: true },
+        { icon: "🦋", text: "Butterfly", correct: false },
+        { icon: "🐞", text: "Ladybug", correct: false },
+        { icon: "🐜", text: "Ant", correct: false }
+      ]
+    },
+    {
+      cat: "Daily Habits",
+      clue: "🦷",
+      q: "What do we use to brush our teeth?",
+      options: [
+        { icon: "🪥", text: "Toothbrush", correct: true },
+        { icon: "🥄", text: "Spoon", correct: false },
+        { icon: "✏️", text: "Pencil", correct: false },
+        { icon: "🔑", text: "Key", correct: false }
+      ]
+    },
+    {
+      cat: "Space",
+      clue: "🧑‍🚀",
+      q: "What carries astronauts into outer space?",
+      options: [
+        { icon: "🚀", text: "Rocket", correct: true },
+        { icon: "🚂", text: "Train", correct: false },
+        { icon: "🚜", text: "Tractor", correct: false },
+        { icon: "⛵", text: "Sailboat", correct: false }
+      ]
+    },
+    {
+      cat: "Animals",
+      clue: "🦒",
+      q: "Which animal has a very tall neck to eat tree leaves?",
+      options: [
+        { icon: "🦒", text: "Giraffe", correct: true },
+        { icon: "🐧", text: "Penguin", correct: false },
+        { icon: "🦔", text: "Hedgehog", correct: false },
+        { icon: "🐿️", text: "Squirrel", correct: false }
+      ]
+    },
+    {
+      cat: "Counting",
+      clue: "🍎 🍎 🍎",
+      q: "Count the apples: how many are there?",
+      options: [
+        { icon: "3️⃣", text: "3 Apples", correct: true },
+        { icon: "1️⃣", text: "1 Apple", correct: false },
+        { icon: "5️⃣", text: "5 Apples", correct: false },
+        { icon: "8️⃣", text: "8 Apples", correct: false }
+      ]
+    },
+    {
+      cat: "Numbers",
+      clue: "🧮",
+      q: "What is 4 + 4?",
+      options: [
+        { icon: "8️⃣", text: "8", correct: true },
+        { icon: "6️⃣", text: "6", correct: false },
+        { icon: "9️⃣", text: "9", correct: false },
+        { icon: "1️⃣0️⃣", text: "10", correct: false }
+      ]
+    },
+    {
+      cat: "Weather",
+      clue: "☔",
+      q: "What do we carry outside when it rains?",
+      options: [
+        { icon: "☂️", text: "Umbrella", correct: true },
+        { icon: "🕶️", text: "Sunglasses", correct: false },
+        { icon: "🪁", text: "Kite", correct: false },
+        { icon: "🎸", text: "Guitar", correct: false }
+      ]
+    },
+    {
+      cat: "Animals",
+      clue: "🥚",
+      q: "Which farm bird lays eggs for breakfast?",
+      options: [
+        { icon: "🐔", text: "Hen", correct: true },
+        { icon: "🐶", text: "Dog", correct: false },
+        { icon: "🐴", text: "Horse", correct: false },
+        { icon: "🐷", text: "Pig", correct: false }
+      ]
+    },
+    {
+      cat: "Shapes",
+      clue: "⚽",
+      q: "What shape is a football or a wheel?",
+      options: [
+        { icon: "⭕", text: "Circle", correct: true },
+        { icon: "🔺", text: "Triangle", correct: false },
+        { icon: "⬜", text: "Square", correct: false },
+        { icon: "⭐", text: "Star", correct: false }
+      ]
+    },
+    {
+      cat: "Numbers",
+      clue: "🖐️",
+      q: "How many fingers are on one hand?",
+      options: [
+        { icon: "5️⃣", text: "5 Fingers", correct: true },
+        { icon: "3️⃣", text: "3 Fingers", correct: false },
+        { icon: "8️⃣", text: "8 Fingers", correct: false },
+        { icon: "1️⃣0️⃣", text: "10 Fingers", correct: false }
+      ]
+    },
+    {
+      cat: "Fruits",
+      clue: "🍉",
+      q: "Which big green fruit is red and juicy inside?",
+      options: [
+        { icon: "🍉", text: "Watermelon", correct: true },
+        { icon: "🍋", text: "Lemon", correct: false },
+        { icon: "🥥", text: "Coconut", correct: false },
+        { icon: "🥝", text: "Kiwi", correct: false }
+      ]
+    },
+    {
+      cat: "Vehicles",
+      clue: "🚒",
+      q: "Which red truck helps put out fires?",
+      options: [
+        { icon: "🚒", text: "Fire Truck", correct: true },
+        { icon: "🚕", text: "Taxi", correct: false },
+        { icon: "🚐", text: "Van", correct: false },
+        { icon: "🛵", text: "Scooter", correct: false }
+      ]
+    }
+  ];
 
   const MILESTONE_TROPHIES = [
     { lvl: 1, icon: "🌟", title: "First Spark" },
@@ -1328,7 +1601,7 @@
     { label: "+1 Level!", coins: 10, levelBoost: 1 }
   ];
 
-  const STORAGE_KEY = "starquest_kids_save_v3";
+  const STORAGE_KEY = "starquest_kids_qa_v4";
 
   let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
     profileCompleted: false,
@@ -1347,18 +1620,14 @@
   let wheelAngle = 0;
   let isSpinning = false;
 
-  // Mini-game & 60s timer state
+  // Q&A Session & 60s Timer state
   let playingLevel = 1;
   let gameRound = 1;
   let totalGameRounds = 3;
   let secondsLeft = LEVEL_DURATION_SECONDS;
   let levelTimerInterval = null;
-
-  // Memory Flip state
-  let flippedCards = [];
-  let matchedPairs = 0;
-  let totalPairsNeeded = 3;
-  let lockBoard = false;
+  let levelQuestionDeck = [];
+  let lockAnswerClick = false;
 
   // ==========================================
   // BUILT-IN SOUND EFFECTS (WEB AUDIO API)
@@ -1389,8 +1658,8 @@
   }
 
   function playCorrectSound() {
-    playTone(523.25, "triangle", 0.12, 0, 0.15);
-    playTone(783.99, "triangle", 0.18, 0.09, 0.15);
+    playTone(523.25, "triangle", 0.12, 0, 0.16);
+    playTone(783.99, "triangle", 0.18, 0.09, 0.16);
   }
 
   function playWrongSound() {
@@ -1599,7 +1868,7 @@
   }
 
   // ==========================================
-  // 5. 60-SECOND TIMER & VARIED MINI-GAMES
+  // 5. 60-SECOND TIMER & ENGLISH Q&A ROUNDS
   // ==========================================
   function startLevelTimer() {
     stopLevelTimer();
@@ -1662,18 +1931,31 @@
     overlay.classList.add("active");
   }
 
+  function pickQuestionsForLevel(lvl) {
+    // Deterministic level-based starting offset + shuffle so each level feels fresh
+    const total = QUESTIONS_BANK.length;
+    const startIdx = ((lvl - 1) * 3) % total;
+    const selected = [];
+    for (let i = 0; i < totalGameRounds; i++) {
+      selected.push(QUESTIONS_BANK[(startIdx + i) % total]);
+    }
+    return selected;
+  }
+
   function startLevelGame(lvl) {
     playPopSound();
     playingLevel = lvl;
     gameRound = 1;
     totalGameRounds = 3;
+    lockAnswerClick = false;
+    levelQuestionDeck = pickQuestionsForLevel(lvl);
 
     document.getElementById("levelMapContainer").style.display = "none";
     document.getElementById("miniGameStage").style.display = "block";
     document.getElementById("activeLevelLabel").textContent = `Level ${playingLevel}`;
 
     startLevelTimer();
-    loadMiniGameRound();
+    renderQuestionRound();
   }
 
   function closeMiniGame() {
@@ -1683,214 +1965,59 @@
     render20LevelPage();
   }
 
-  function loadMiniGameRound() {
-    document.getElementById("activeStepLabel").textContent = `Round ${gameRound} / ${totalGameRounds}`;
-    const extraEl = document.getElementById("extraVisualStage");
-    const tilesEl = document.getElementById("activeGameTiles");
-    extraEl.innerHTML = "";
-    tilesEl.innerHTML = "";
+  function renderQuestionRound() {
+    lockAnswerClick = false;
+    const item = levelQuestionDeck[gameRound - 1];
 
-    const modeIndex = (playingLevel + gameRound) % 4;
+    document.getElementById("activeStepLabel").textContent = `Question ${gameRound} / ${totalGameRounds}`;
+    document.getElementById("gameCategoryBadge").textContent = item.cat;
+    document.getElementById("questionClueEmoji").textContent = item.clue;
+    document.getElementById("activeGamePrompt").textContent = item.q;
 
-    if (modeIndex === 0) {
-      setupOddOneOutRound(tilesEl);
-    } else if (modeIndex === 1) {
-      setupPatternSequenceRound(extraEl, tilesEl);
-    } else if (modeIndex === 2) {
-      setupCountChallengeRound(extraEl, tilesEl);
-    } else {
-      setupMemoryFlipRound(tilesEl);
-    }
-  }
+    const grid = document.getElementById("qaOptionsGrid");
+    grid.innerHTML = "";
 
-  function setupOddOneOutRound(tilesEl) {
-    document.getElementById("gameTypeBadge").textContent = "🔍 Odd One Out";
-    document.getElementById("activeGamePrompt").textContent = "Tap the one that does NOT belong!";
+    const shuffledOptions = [...item.options].sort(() => Math.random() - 0.5);
 
-    const groupKeys = Object.keys(ITEM_GROUPS);
-    const mainKey = groupKeys[Math.floor(Math.random() * groupKeys.length)];
-    let oddKey = mainKey;
-    while (oddKey === mainKey) {
-      oddKey = groupKeys[Math.floor(Math.random() * groupKeys.length)];
-    }
-
-    const mainItems = [...ITEM_GROUPS[mainKey]].sort(() => Math.random() - 0.5).slice(0, 5);
-    const oddItem = ITEM_GROUPS[oddKey][Math.floor(Math.random() * ITEM_GROUPS[oddKey].length)];
-
-    const board = [...mainItems, oddItem].sort(() => Math.random() - 0.5);
-    board.forEach(sym => {
+    shuffledOptions.forEach(opt => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "g-tile";
-      btn.textContent = sym;
-      btn.onclick = () => evaluateSingleAnswer(btn, sym === oddItem);
-      tilesEl.appendChild(btn);
+      btn.className = "qa-tile";
+      btn.innerHTML = `
+        <span class="opt-icon">${opt.icon}</span>
+        <span class="opt-text">${opt.text}</span>
+      `;
+      btn.onclick = () => handleAnswerTap(btn, opt.correct);
+      grid.appendChild(btn);
     });
   }
 
-  function setupPatternSequenceRound(extraEl, tilesEl) {
-    document.getElementById("gameTypeBadge").textContent = "🧩 Pattern Puzzle";
-    document.getElementById("activeGamePrompt").textContent = "What comes next in the pattern?";
+  function handleAnswerTap(btn, isCorrect) {
+    if (lockAnswerClick) return;
 
-    const allItems = Object.values(ITEM_GROUPS).flat().sort(() => Math.random() - 0.5);
-    const itemA = allItems[0];
-    const itemB = allItems[1];
-    const itemC = allItems[2];
-
-    const useTriple = playingLevel >= 5;
-    const sequence = useTriple
-      ? [itemA, itemB, itemC, itemA, itemB, "❓"]
-      : [itemA, itemB, itemA, itemB, "❓"];
-    const correctAnswer = useTriple ? itemC : itemA;
-
-    const strip = document.createElement("div");
-    strip.className = "pattern-strip";
-    strip.textContent = sequence.join(" ");
-    extraEl.appendChild(strip);
-
-    const choices = [itemA, itemB, itemC, allItems[3], allItems[4], allItems[5]]
-      .sort(() => Math.random() - 0.5);
-
-    choices.forEach(sym => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "g-tile";
-      btn.textContent = sym;
-      btn.onclick = () => evaluateSingleAnswer(btn, sym === correctAnswer);
-      tilesEl.appendChild(btn);
-    });
-  }
-
-  function setupCountChallengeRound(extraEl, tilesEl) {
-    document.getElementById("gameTypeBadge").textContent = "🔢 Spot & Count";
-
-    const allItems = Object.values(ITEM_GROUPS).flat().sort(() => Math.random() - 0.5);
-    const target = allItems[0];
-    const decoy1 = allItems[1];
-    const decoy2 = allItems[2];
-
-    const targetCount = Math.floor(Math.random() * 5) + 3;
-    const decoysCount = 10 - targetCount;
-
-    document.getElementById("activeGamePrompt").innerHTML = `How many <span style="font-size:28px">${target}</span> do you see?`;
-
-    const mixed = [];
-    for (let i = 0; i < targetCount; i++) mixed.push(target);
-    for (let i = 0; i < decoysCount; i++) mixed.push(i % 2 === 0 ? decoy1 : decoy2);
-    mixed.sort(() => Math.random() - 0.5);
-
-    const board = document.createElement("div");
-    board.className = "count-board";
-    mixed.forEach(sym => {
-      const span = document.createElement("span");
-      span.textContent = sym;
-      board.appendChild(span);
-    });
-    extraEl.appendChild(board);
-
-    const options = new Set([targetCount]);
-    while (options.size < 6) {
-      const n = Math.floor(Math.random() * 8) + 2;
-      if (n !== targetCount) options.add(n);
-    }
-
-    Array.from(options).sort((a, b) => a - b).forEach(num => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "g-tile";
-      btn.style.fontSize = "24px";
-      btn.textContent = num;
-      btn.onclick = () => evaluateSingleAnswer(btn, num === targetCount);
-      tilesEl.appendChild(btn);
-    });
-  }
-
-  function setupMemoryFlipRound(tilesEl) {
-    document.getElementById("gameTypeBadge").textContent = "🃏 Memory Flip";
-    document.getElementById("activeGamePrompt").textContent = "Match all 3 hidden pairs!";
-
-    flippedCards = [];
-    matchedPairs = 0;
-    totalPairsNeeded = 3;
-    lockBoard = false;
-
-    const chosen = Object.values(ITEM_GROUPS).flat().sort(() => Math.random() - 0.5).slice(0, 3);
-    const deck = [...chosen, ...chosen].sort(() => Math.random() - 0.5);
-
-    deck.forEach(sym => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "g-tile card-back";
-      btn.textContent = "❓";
-      btn.dataset.symbol = sym;
-      btn.dataset.matched = "false";
-
-      btn.onclick = () => {
-        if (lockBoard || btn.dataset.matched === "true" || flippedCards.includes(btn)) return;
-
-        playPopSound();
-        btn.classList.remove("card-back");
-        btn.textContent = sym;
-        flippedCards.push(btn);
-
-        if (flippedCards.length === 2) {
-          lockBoard = true;
-          const [c1, c2] = flippedCards;
-          if (c1.dataset.symbol === c2.dataset.symbol) {
-            playCorrectSound();
-            c1.classList.add("ok");
-            c2.classList.add("ok");
-            c1.dataset.matched = "true";
-            c2.dataset.matched = "true";
-            flippedCards = [];
-            lockBoard = false;
-            matchedPairs++;
-
-            if (matchedPairs === totalPairsNeeded) {
-              setTimeout(() => advanceRoundOrFinishLevel(), 350);
-            }
-          } else {
-            playWrongSound();
-            c1.classList.add("no");
-            c2.classList.add("no");
-            setTimeout(() => {
-              c1.classList.remove("no");
-              c2.classList.remove("no");
-              c1.classList.add("card-back");
-              c2.classList.add("card-back");
-              c1.textContent = "❓";
-              c2.textContent = "❓";
-              flippedCards = [];
-              lockBoard = false;
-            }, 550);
-          }
-        }
-      };
-
-      tilesEl.appendChild(btn);
-    });
-  }
-
-  function evaluateSingleAnswer(btn, isRight) {
-    if (!isRight) {
+    if (!isCorrect) {
+      // Wrong answer: gentle shake + sound + instant retry inside 60s timer
       playWrongSound();
+      btn.classList.remove("no");
+      void btn.offsetWidth; // restart shake animation if tapped again
       btn.classList.add("no");
-      setTimeout(() => btn.classList.remove("no"), 350);
+      setTimeout(() => btn.classList.remove("no"), 400);
       return;
     }
 
+    // Correct answer: green highlight + cheerful sound + next round/level
+    lockAnswerClick = true;
     playCorrectSound();
     btn.classList.add("ok");
-    setTimeout(() => advanceRoundOrFinishLevel(), 320);
-  }
 
-  function advanceRoundOrFinishLevel() {
-    if (gameRound < totalGameRounds) {
-      gameRound++;
-      loadMiniGameRound();
-    } else {
-      finishLevelWithCelebration();
-    }
+    setTimeout(() => {
+      if (gameRound < totalGameRounds) {
+        gameRound++;
+        renderQuestionRound();
+      } else {
+        finishLevelWithCelebration();
+      }
+    }, 450);
   }
 
   // ==========================================
