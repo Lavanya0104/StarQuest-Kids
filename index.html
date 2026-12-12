@@ -52,7 +52,7 @@
       flex-direction: column;
     }
 
-    /* 1. SPLASH SCREEN WITH INFUSED ARTWORK + APP NAME */
+    /* 1. SPLASH SCREEN */
     #splashScreen {
       position: absolute;
       inset: 0;
@@ -404,10 +404,30 @@
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
     }
 
+    .player-name-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     .player-name {
       font-size: 15px;
       font-weight: 900;
       line-height: 1.2;
+    }
+
+    .name-medal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #fef08a;
+      color: #713f12;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     }
 
     .player-sub {
@@ -984,7 +1004,51 @@
       z-index: 4;
     }
 
-    /* REWARDS TAB (MILESTONE TROPHIES ONLY) */
+    /* INNOVATIVE REWARDS TAB: 20-LEVEL MEDALS NEXT TO NAME */
+    .medal-showcase-banner {
+      background: linear-gradient(135deg, #eef2ff 0%, #fae8ff 100%);
+      border: 2px solid #c7d2fe;
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .medal-name-preview {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .medal-progress-caption {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .medal-progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .medal-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #ec4899, #4f46e5);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
     .reward-section-title {
       font-size: 15px;
       font-weight: 900;
@@ -1011,15 +1075,27 @@
       border-radius: 16px;
       padding: 14px 10px;
       text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .trophy-card:active {
+      transform: scale(0.97);
     }
 
     .trophy-card.earned {
       background: #ecfdf5;
       border-color: #10b981;
-      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.12);
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.14);
     }
 
-    /* PARENT ZONE */
+    .trophy-card.active-name-medal {
+      background: #fef9c3;
+      border-color: #eab308;
+      box-shadow: 0 6px 14px rgba(234, 179, 8, 0.22);
+    }
+
+    /* SIMPLE PARENT ZONE */
     .parent-card {
       background: #f8fafc;
       border: 2px solid #e2e8f0;
@@ -1058,7 +1134,7 @@
 
 <div class="app-shell">
 
-  <!-- 1. SPLASH SCREEN WITH INFUSED ARTWORK + ICON + APP NAME -->
+  <!-- 1. SPLASH SCREEN -->
   <div id="splashScreen">
     <div class="splash-top-brand">
       <div class="splash-icon-frame">
@@ -1128,7 +1204,10 @@
         <div class="player-left">
           <div class="corner-avatar" id="headerAvatar">🦁</div>
           <div>
-            <div class="player-name" id="headerName">Explorer</div>
+            <div class="player-name-line">
+              <span class="player-name" id="headerName">Explorer</span>
+              <span class="name-medal-pill" id="headerNameMedal" style="display: none;">🏅 Medal</span>
+            </div>
             <div class="player-sub" id="headerLevelMastery">Level 1 • Star Rookie</div>
           </div>
         </div>
@@ -1147,7 +1226,7 @@
         <span class="ic">🎡</span>Daily Spin
       </button>
       <button type="button" class="tab-btn" onclick="switchTab('rewardsPanel', this)">
-        <span class="ic">🏆</span>Rewards
+        <span class="ic">🏅</span>Rewards
       </button>
       <button type="button" class="tab-btn" onclick="switchTab('parentPanel', this)">
         <span class="ic">👨‍👩‍👧</span>Parents
@@ -1235,34 +1314,46 @@
         </div>
       </section>
 
-      <!-- REWARDS TAB (MILESTONE TROPHIES ONLY) -->
+      <!-- INNOVATIVE REWARDS TAB: 20-LEVEL MEDALS NEXT TO NAME -->
       <section id="rewardsPanel" class="tab-panel">
-        <div class="reward-section-title">🏆 Quest Milestone Trophies</div>
-        <div class="reward-section-sub">Complete levels to unlock shiny trophies and earn +10 coins per level!</div>
+        <div class="medal-showcase-banner">
+          <div class="medal-name-preview" id="rewardsNamePreview">
+            Explorer
+          </div>
+          <div class="medal-progress-caption">
+            <span id="nextMedalLabel">Next Medal at Level 20</span>
+            <span id="nextMedalCounter">0 / 20 Levels</span>
+          </div>
+          <div class="medal-progress-track">
+            <div class="medal-progress-fill" id="nextMedalProgressBar"></div>
+          </div>
+        </div>
+
+        <div class="reward-section-title">🏅 Every 20 Levels Medal</div>
+        <div class="reward-section-sub">Every 20 levels unlocks a medal and shines right next to your name! Tap any unlocked medal to wear it.</div>
         <div class="badge-row" id="milestoneTrophiesGrid"></div>
       </section>
 
-      <!-- PARENT ZONE -->
+      <!-- SIMPLE PARENT ZONE -->
       <section id="parentPanel" class="tab-panel">
         <div class="parent-card">
-          <h4>⭐ Give Bonus Coins</h4>
-          <p style="font-size: 12px; color: var(--muted);">Add coins anytime for daily habits or good effort.</p>
+          <h4>⭐ Bonus Coins</h4>
+          <p style="font-size: 12px; color: var(--muted);">Quick bonus coins for your kid.</p>
           <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;">
-            <button type="button" class="btn btn-success btn-sm" onclick="giveParentCoins(10, 'Good Habit')">+10 Coins</button>
-            <button type="button" class="btn btn-success btn-sm" onclick="giveParentCoins(25, 'Great Effort')">+25 Coins</button>
-            <button type="button" class="btn btn-success btn-sm" onclick="giveParentCoins(50, 'Big Achievement')">+50 Coins</button>
+            <button type="button" class="btn btn-success btn-sm" onclick="giveParentCoins(10, 'Bonus')">+10 Coins</button>
+            <button type="button" class="btn btn-success btn-sm" onclick="giveParentCoins(25, 'Bonus')">+25 Coins</button>
           </div>
         </div>
 
         <div class="parent-card">
-          <h4>📈 Level Progression Tools</h4>
+          <h4>🔄 Progress Reset</h4>
           <p style="font-size: 12px; color: var(--muted);">
-            Current Unlocked Level: <strong id="parentCurrentLvlText">1</strong>
+            Current Level: <strong id="parentCurrentLvlText">1</strong>
           </p>
-          <div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
-            <button type="button" class="btn btn-warning btn-sm" onclick="advanceLevels(1)">+1 Level</button>
-            <button type="button" class="btn btn-warning btn-sm" onclick="advanceLevels(20)">Jump to Level 21 (Page 2)</button>
-            <button type="button" class="btn btn-sm" style="background: #fee2e2; color: #b91c1c;" onclick="resetGameData()">Reset Progress</button>
+          <div style="margin-top: 8px;">
+            <button type="button" class="btn btn-sm" style="background: #fee2e2; color: #b91c1c;" onclick="resetGameData()">
+              Reset Progress
+            </button>
           </div>
         </div>
       </section>
@@ -1313,9 +1404,6 @@
     { id: "f4", emoji: "🌺", name: "Hibiscus", cat: "flower" }
   ];
 
-  // ==========================================
-  // ENGLISH QUESTION & ANSWER BANK (EASY TO EDIT!)
-  // ==========================================
   const QUESTIONS_BANK = [
     {
       cat: "Animals",
@@ -1448,148 +1536,15 @@
         { icon: "6️⃣", text: "6", correct: false },
         { icon: "7️⃣", text: "7", correct: false }
       ]
-    },
-    {
-      cat: "Animals",
-      clue: "🍯",
-      q: "Which insect makes sweet honey?",
-      options: [
-        { icon: "🐝", text: "Honeybee", correct: true },
-        { icon: "🦋", text: "Butterfly", correct: false },
-        { icon: "🐞", text: "Ladybug", correct: false },
-        { icon: "🐜", text: "Ant", correct: false }
-      ]
-    },
-    {
-      cat: "Daily Habits",
-      clue: "🦷",
-      q: "What do we use to brush our teeth?",
-      options: [
-        { icon: "🪥", text: "Toothbrush", correct: true },
-        { icon: "🥄", text: "Spoon", correct: false },
-        { icon: "✏️", text: "Pencil", correct: false },
-        { icon: "🔑", text: "Key", correct: false }
-      ]
-    },
-    {
-      cat: "Space",
-      clue: "🧑‍🚀",
-      q: "What carries astronauts into outer space?",
-      options: [
-        { icon: "🚀", text: "Rocket", correct: true },
-        { icon: "🚂", text: "Train", correct: false },
-        { icon: "🚜", text: "Tractor", correct: false },
-        { icon: "⛵", text: "Sailboat", correct: false }
-      ]
-    },
-    {
-      cat: "Animals",
-      clue: "🦒",
-      q: "Which animal has a very tall neck to eat tree leaves?",
-      options: [
-        { icon: "🦒", text: "Giraffe", correct: true },
-        { icon: "🐧", text: "Penguin", correct: false },
-        { icon: "🦔", text: "Hedgehog", correct: false },
-        { icon: "🐿️", text: "Squirrel", correct: false }
-      ]
-    },
-    {
-      cat: "Counting",
-      clue: "🍎 🍎 🍎",
-      q: "Count the apples: how many are there?",
-      options: [
-        { icon: "3️⃣", text: "3 Apples", correct: true },
-        { icon: "1️⃣", text: "1 Apple", correct: false },
-        { icon: "5️⃣", text: "5 Apples", correct: false },
-        { icon: "8️⃣", text: "8 Apples", correct: false }
-      ]
-    },
-    {
-      cat: "Numbers",
-      clue: "🧮",
-      q: "What is 4 + 4?",
-      options: [
-        { icon: "8️⃣", text: "8", correct: true },
-        { icon: "6️⃣", text: "6", correct: false },
-        { icon: "9️⃣", text: "9", correct: false },
-        { icon: "1️⃣0️⃣", text: "10", correct: false }
-      ]
-    },
-    {
-      cat: "Weather",
-      clue: "☔",
-      q: "What do we carry outside when it rains?",
-      options: [
-        { icon: "☂️", text: "Umbrella", correct: true },
-        { icon: "🕶️", text: "Sunglasses", correct: false },
-        { icon: "🪁", text: "Kite", correct: false },
-        { icon: "🎸", text: "Guitar", correct: false }
-      ]
-    },
-    {
-      cat: "Animals",
-      clue: "🥚",
-      q: "Which farm bird lays eggs for breakfast?",
-      options: [
-        { icon: "🐔", text: "Hen", correct: true },
-        { icon: "🐶", text: "Dog", correct: false },
-        { icon: "🐴", text: "Horse", correct: false },
-        { icon: "🐷", text: "Pig", correct: false }
-      ]
-    },
-    {
-      cat: "Shapes",
-      clue: "⚽",
-      q: "What shape is a football or a wheel?",
-      options: [
-        { icon: "⭕", text: "Circle", correct: true },
-        { icon: "🔺", text: "Triangle", correct: false },
-        { icon: "⬜", text: "Square", correct: false },
-        { icon: "⭐", text: "Star", correct: false }
-      ]
-    },
-    {
-      cat: "Numbers",
-      clue: "🖐️",
-      q: "How many fingers are on one hand?",
-      options: [
-        { icon: "5️⃣", text: "5 Fingers", correct: true },
-        { icon: "3️⃣", text: "3 Fingers", correct: false },
-        { icon: "8️⃣", text: "8 Fingers", correct: false },
-        { icon: "1️⃣0️⃣", text: "10 Fingers", correct: false }
-      ]
-    },
-    {
-      cat: "Fruits",
-      clue: "🍉",
-      q: "Which big green fruit is red and juicy inside?",
-      options: [
-        { icon: "🍉", text: "Watermelon", correct: true },
-        { icon: "🍋", text: "Lemon", correct: false },
-        { icon: "🥥", text: "Coconut", correct: false },
-        { icon: "🥝", text: "Kiwi", correct: false }
-      ]
-    },
-    {
-      cat: "Vehicles",
-      clue: "🚒",
-      q: "Which red truck helps put out fires?",
-      options: [
-        { icon: "🚒", text: "Fire Truck", correct: true },
-        { icon: "🚕", text: "Taxi", correct: false },
-        { icon: "🚐", text: "Van", correct: false },
-        { icon: "🛵", text: "Scooter", correct: false }
-      ]
     }
   ];
 
-  const MILESTONE_TROPHIES = [
-    { lvl: 1, icon: "🌟", title: "First Spark" },
-    { lvl: 5, icon: "🎖️", title: "Star Explorer" },
-    { lvl: 10, icon: "🥉", title: "Bronze Quester" },
-    { lvl: 20, icon: "🥈", title: "Page 1 Master" },
-    { lvl: 30, icon: "🥇", title: "Gold Voyager" },
-    { lvl: 40, icon: "🏆", title: "Star Champion" }
+  // Every 20 levels unlocks a medal (reached once unlockedLevel > 20, 40, 60, 80)
+  const TWENTY_LEVEL_MEDALS = [
+    { reqCompleted: 20, icon: "🏅", title: "20-Level Medal" },
+    { reqCompleted: 40, icon: "🥈", title: "40-Level Medal" },
+    { reqCompleted: 60, icon: "🥇", title: "60-Level Medal" },
+    { reqCompleted: 80, icon: "👑", title: "80-Level Medal" }
   ];
 
   const WHEEL_PRIZES = [
@@ -1601,7 +1556,7 @@
     { label: "+1 Level!", coins: 10, levelBoost: 1 }
   ];
 
-  const STORAGE_KEY = "starquest_kids_qa_v4";
+  const STORAGE_KEY = "starquest_kids_medals_v5";
 
   let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
     profileCompleted: false,
@@ -1611,7 +1566,8 @@
     coins: 20,
     lastDailyRewardTime: 0,
     dailyStreakCount: 0,
-    soundEnabled: true
+    soundEnabled: true,
+    equippedMedal: ""
   };
 
   let currentMapPage = 1;
@@ -1653,23 +1609,13 @@
     osc.stop(audioCtx.currentTime + delay + duration);
   }
 
-  function playPopSound() {
-    playTone(580, "sine", 0.09, 0, 0.12);
-  }
-
+  function playPopSound() { playTone(580, "sine", 0.09, 0, 0.12); }
   function playCorrectSound() {
     playTone(523.25, "triangle", 0.12, 0, 0.16);
     playTone(783.99, "triangle", 0.18, 0.09, 0.16);
   }
-
-  function playWrongSound() {
-    playTone(210, "sawtooth", 0.18, 0, 0.12);
-  }
-
-  function playTickSound() {
-    playTone(880, "sine", 0.05, 0, 0.06);
-  }
-
+  function playWrongSound() { playTone(210, "sawtooth", 0.18, 0, 0.12); }
+  function playTickSound() { playTone(880, "sine", 0.05, 0, 0.06); }
   function playCelebrationFanfare() {
     playTone(523.25, "triangle", 0.14, 0.00, 0.18);
     playTone(659.25, "triangle", 0.14, 0.11, 0.18);
@@ -1686,15 +1632,36 @@
   }
 
   function persistState() {
+    syncActiveNameMedal();
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     refreshAllUI();
   }
 
+  function getCompletedLevelsCount() {
+    return Math.max(0, state.unlockedLevel - 1);
+  }
+
+  function getUnlockedMedals() {
+    const completed = getCompletedLevelsCount();
+    return TWENTY_LEVEL_MEDALS.filter(m => completed >= m.reqCompleted);
+  }
+
+  function syncActiveNameMedal() {
+    const unlocked = getUnlockedMedals();
+    if (unlocked.length === 0) {
+      state.equippedMedal = "";
+      return;
+    }
+    const stillValid = unlocked.some(m => m.icon === state.equippedMedal);
+    if (!stillValid) {
+      state.equippedMedal = unlocked[unlocked.length - 1].icon;
+    }
+  }
+
   function getMasteryTitle(level) {
-    if (level >= 40) return "Grand Star Legend";
-    if (level >= 21) return "Quest Voyager";
-    if (level >= 10) return "Rising Adventurer";
-    return "Star Rookie";
+    const medalsCount = getUnlockedMedals().length;
+    if (medalsCount > 0) return `${medalsCount} Medal${medalsCount > 1 ? "s" : ""} Earned`;
+    return level >= 10 ? "Rising Adventurer" : "Star Rookie";
   }
 
   function getPageForLevel(level) {
@@ -1932,7 +1899,6 @@
   }
 
   function pickQuestionsForLevel(lvl) {
-    // Deterministic level-based starting offset + shuffle so each level feels fresh
     const total = QUESTIONS_BANK.length;
     const startIdx = ((lvl - 1) * 3) % total;
     const selected = [];
@@ -1996,16 +1962,14 @@
     if (lockAnswerClick) return;
 
     if (!isCorrect) {
-      // Wrong answer: gentle shake + sound + instant retry inside 60s timer
       playWrongSound();
       btn.classList.remove("no");
-      void btn.offsetWidth; // restart shake animation if tapped again
+      void btn.offsetWidth;
       btn.classList.add("no");
       setTimeout(() => btn.classList.remove("no"), 400);
       return;
     }
 
-    // Correct answer: green highlight + cheerful sound + next round/level
     lockAnswerClick = true;
     playCorrectSound();
     btn.classList.add("ok");
@@ -2047,6 +2011,7 @@
     stopLevelTimer();
     playCelebrationFanfare();
 
+    const prevMedalsCount = getUnlockedMedals().length;
     state.coins += COINS_PER_LEVEL;
     const finishedLevel20 = (playingLevel === 20 && state.unlockedLevel === 20);
 
@@ -2062,13 +2027,22 @@
 
     persistState();
 
+    const newMedals = getUnlockedMedals();
+    const unlockedNewMedal = newMedals.length > prevMedalsCount
+      ? newMedals[newMedals.length - 1]
+      : null;
+
     const overlay = document.getElementById("celebrationOverlay");
     spawnConfetti();
-    document.getElementById("celEmoji").textContent = "🏆";
-    document.getElementById("celTitle").textContent = `Level ${playingLevel} Complete!`;
-    document.getElementById("celSub").textContent = finishedLevel20
-      ? "Page 1 Cleared! Moving automatically to Page 2 (Level 21)!"
-      : `Finished with ${secondsLeft}s left! Ready for Level ${state.unlockedLevel}!`;
+    document.getElementById("celEmoji").textContent = unlockedNewMedal ? unlockedNewMedal.icon : "🏆";
+    document.getElementById("celTitle").textContent = unlockedNewMedal
+      ? `New Medal Unlocked!`
+      : `Level ${playingLevel} Complete!`;
+    document.getElementById("celSub").textContent = unlockedNewMedal
+      ? `${unlockedNewMedal.title} added next to ${state.playerName}'s name!`
+      : finishedLevel20
+        ? "Page 1 Cleared! Moving automatically to Page 2 (Level 21)!"
+        : `Finished with ${secondsLeft}s left! Ready for Level ${state.unlockedLevel}!`;
     document.getElementById("celRewardPill").textContent = `🪙 +${COINS_PER_LEVEL} Coins`;
 
     const btn = document.getElementById("celActionBtn");
@@ -2162,42 +2136,63 @@
   }
 
   // ==========================================
-  // 8. REWARDS SECTION (MILESTONE TROPHIES ONLY)
+  // 8. REWARDS SECTION (20-LEVEL MEDALS NEXT TO NAME)
   // ==========================================
+  function equipMedal(icon, title) {
+    playCorrectSound();
+    state.equippedMedal = icon;
+    persistState();
+    showToast(`${icon} ${title} shown next to ${state.playerName}!`);
+  }
+
   function renderRewardsSection() {
+    const completed = getCompletedLevelsCount();
+    const cycleProgress = completed % 20;
+    const nextMilestone = (Math.floor(completed / 20) + 1) * 20;
+    const pct = Math.min(100, Math.round((cycleProgress / 20) * 100));
+
+    const previewEl = document.getElementById("rewardsNamePreview");
+    previewEl.innerHTML = state.equippedMedal
+      ? `<span>${state.playerName}</span> <span class="name-medal-pill">${state.equippedMedal} Equipped</span>`
+      : `<span>${state.playerName}</span> <span style="font-size:12px;color:var(--muted);font-weight:700;">(Reach Level 20 for 1st Medal)</span>`;
+
+    document.getElementById("nextMedalLabel").textContent = `Next Medal at Level ${nextMilestone}`;
+    document.getElementById("nextMedalCounter").textContent = `${cycleProgress} / 20 Levels`;
+    document.getElementById("nextMedalProgressBar").style.width = pct + "%";
+
     const trophyGrid = document.getElementById("milestoneTrophiesGrid");
     trophyGrid.innerHTML = "";
 
-    MILESTONE_TROPHIES.forEach(tr => {
-      const earned = state.unlockedLevel > tr.lvl || (tr.lvl === 1 && state.unlockedLevel >= 1);
-      const div = document.createElement("div");
-      div.className = "trophy-card" + (earned ? " earned" : "");
+    TWENTY_LEVEL_MEDALS.forEach(med => {
+      const earned = completed >= med.reqCompleted;
+      const isEquipped = earned && state.equippedMedal === med.icon;
+      const div = document.createElement("button");
+      div.type = "button";
+      div.className = "trophy-card" + (earned ? " earned" : "") + (isEquipped ? " active-name-medal" : "");
+
       div.innerHTML = `
-        <div style="font-size:32px">${earned ? tr.icon : "🔒"}</div>
-        <div style="font-size:13px;font-weight:900;margin-top:6px">${tr.title}</div>
+        <div style="font-size:32px">${earned ? med.icon : "🔒"}</div>
+        <div style="font-size:13px;font-weight:900;margin-top:6px">${med.title}</div>
         <div style="font-size:11px;color:var(--muted);font-weight:700;margin-top:2px">
-          ${earned ? "Unlocked! ✔" : `Reach Level ${tr.lvl}`}
+          ${isEquipped ? "Shown Next to Name ✔" : earned ? "Tap to Show Next to Name" : `Complete ${med.reqCompleted} Levels`}
         </div>
       `;
+
+      if (earned) {
+        div.onclick = () => equipMedal(med.icon, med.title);
+      }
+
       trophyGrid.appendChild(div);
     });
   }
 
   // ==========================================
-  // 9. PARENT ZONE
+  // 9. SIMPLE PARENT ZONE
   // ==========================================
   function giveParentCoins(amount, label) {
     playCorrectSound();
     state.coins += amount;
     showToast(`+${amount} Coins (${label})`);
-    persistState();
-  }
-
-  function advanceLevels(step) {
-    playCorrectSound();
-    state.unlockedLevel += step;
-    currentMapPage = getPageForLevel(state.unlockedLevel);
-    showToast(`Unlocked up to Level ${state.unlockedLevel}!`);
     persistState();
   }
 
@@ -2220,9 +2215,19 @@
   }
 
   function refreshAllUI() {
+    syncActiveNameMedal();
     document.getElementById("headerCoins").textContent = state.coins;
     document.getElementById("headerAvatar").textContent = state.avatarEmoji;
     document.getElementById("headerName").textContent = state.playerName;
+
+    const medalBadge = document.getElementById("headerNameMedal");
+    if (state.equippedMedal) {
+      medalBadge.style.display = "inline-flex";
+      medalBadge.textContent = state.equippedMedal;
+    } else {
+      medalBadge.style.display = "none";
+    }
+
     document.getElementById("headerLevelMastery").textContent =
       `Level ${state.unlockedLevel} • ${getMasteryTitle(state.unlockedLevel)}`;
     document.getElementById("parentCurrentLvlText").textContent = state.unlockedLevel;
