@@ -317,14 +317,14 @@
     .top-bar {
       background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
       color: #ffffff;
-      padding: 14px 16px;
+      padding: 12px 16px;
     }
 
     .app-title-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .app-brand-name {
@@ -393,14 +393,14 @@
     }
 
     .corner-avatar {
-      width: 46px;
-      height: 46px;
-      border-radius: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
       background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
+      font-size: 26px;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
     }
 
@@ -459,7 +459,7 @@
     .tab-btn {
       border: none;
       background: transparent;
-      padding: 10px 4px;
+      padding: 9px 4px;
       font-size: 11px;
       font-weight: 800;
       color: var(--muted);
@@ -467,7 +467,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       border-bottom: 3px solid transparent;
     }
 
@@ -485,7 +485,7 @@
     .screen-body {
       flex: 1;
       overflow-y: auto;
-      padding: 16px;
+      padding: 14px;
     }
 
     .tab-panel {
@@ -558,97 +558,187 @@
       box-shadow: none;
     }
 
-    /* PLAY TAB: 20-LEVEL GRID + DOTS */
-    .page-header-row {
+    /* WORLD-THEMED PAGE HEADER */
+    .world-banner-card {
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #f8fafc;
-      border: 2px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 10px 14px;
-      margin-bottom: 12px;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
     }
 
+    .world-banner-card.jungle { background: linear-gradient(135deg, #15803d, #10b981); }
+    .world-banner-card.village { background: linear-gradient(135deg, #d97706, #f59e0b); }
+    .world-banner-card.spooky { background: linear-gradient(135deg, #581c87, #9333ea); }
+    .world-banner-card.space { background: linear-gradient(135deg, #1e1b4b, #3b82f6); }
+
     .page-title {
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 900;
-      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .page-range {
       font-size: 12px;
       font-weight: 800;
-      color: var(--muted);
-    }
-
-    .levels-20-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-
-    .lvl-tile {
-      aspect-ratio: 1 / 1;
-      border-radius: 16px;
-      border: 3px solid #ffffff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-      cursor: pointer;
-      transition: transform 0.12s;
-    }
-
-    .lvl-tile.done {
-      background: #d1fae5;
-      color: #065f46;
-      border-color: #10b981;
-    }
-
-    .lvl-tile.current {
-      background: linear-gradient(135deg, #fbbf24, #f59e0b);
-      color: #ffffff;
-      border-color: #fef08a;
-      animation: levelPulse 1.5s infinite;
-    }
-
-    .lvl-tile.locked {
-      background: #e2e8f0;
-      color: #94a3b8;
-      cursor: not-allowed;
-    }
-
-    @keyframes levelPulse {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.06); }
-      100% { transform: scale(1); }
-    }
-
-    .lvl-num {
-      font-size: 17px;
-      line-height: 1.1;
-    }
-
-    .lvl-status {
-      font-size: 11px;
+      opacity: 0.92;
       margin-top: 2px;
     }
 
-    /* PAGINATION DOTS */
+    /* ATTRACTIVE 3D GAME LEVEL BADGES */
+    .levels-20-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 11px;
+    }
+
+    .lvl-tile {
+      aspect-ratio: 1 / 1.05;
+      border-radius: 20px;
+      border: 2.5px solid #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 4px 7px;
+      font-weight: 900;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .lvl-tile::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 42%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+
+    .lvl-tile:active:not(:disabled) {
+      transform: translateY(3px) scale(0.96);
+    }
+
+    .lvl-top-tag {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .lvl-num {
+      font-size: 20px;
+      line-height: 1;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.16);
+    }
+
+    .lvl-stars {
+      font-size: 10px;
+      letter-spacing: 1px;
+      line-height: 1;
+    }
+
+    /* Completed Level Tile (World Colored + Gold Stars) */
+    .lvl-tile.done.jungle {
+      background: linear-gradient(160deg, #34d399, #059669);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #047857, 0 8px 14px rgba(5, 150, 105, 0.24);
+    }
+    .lvl-tile.done.village {
+      background: linear-gradient(160deg, #fbbf24, #d97706);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #b45309, 0 8px 14px rgba(217, 119, 6, 0.24);
+    }
+    .lvl-tile.done.spooky {
+      background: linear-gradient(160deg, #c084fc, #7e22ce);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #581c87, 0 8px 14px rgba(126, 34, 206, 0.24);
+    }
+    .lvl-tile.done.space {
+      background: linear-gradient(160deg, #60a5fa, #2563eb);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #1d4ed8, 0 8px 14px rgba(37, 99, 235, 0.24);
+    }
+
+    /* Current Active Level Tile (Golden Crown Glow) */
+    .lvl-tile.current {
+      background: linear-gradient(160deg, #fde047 0%, #f59e0b 65%, #ea580c 100%);
+      color: #ffffff;
+      border-color: #fef9c3;
+      box-shadow: 0 5px 0 #b45309, 0 0 16px rgba(245, 158, 11, 0.55);
+      animation: levelPulse 1.4s infinite ease-in-out;
+    }
+
+    .lvl-tile.current .lvl-top-tag {
+      background: #ffffff;
+      color: #b45309;
+    }
+
+    /* Locked Level Tile (Frosted Shield) */
+    .lvl-tile.locked {
+      background: linear-gradient(160deg, #f1f5f9, #cbd5e1);
+      color: #64748b;
+      border-color: #e2e8f0;
+      box-shadow: 0 4px 0 #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .lvl-tile.locked .lvl-top-tag {
+      background: rgba(100, 116, 139, 0.14);
+      color: #64748b;
+    }
+
+    @keyframes levelPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* PAGINATION DOTS + PAGE NAV */
+    .pagination-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 16px 0 8px;
+    }
+
+    .page-arrow-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-weight: 900;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .page-arrow-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
     .pagination-dots {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 10px;
-      margin: 16px 0 12px;
+      gap: 8px;
     }
 
     .dot-btn {
-      width: 14px;
-      height: 14px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
       border: 2px solid var(--primary);
       background: #e2e8f0;
@@ -658,17 +748,17 @@
     }
 
     .dot-btn.active {
-      width: 28px;
+      width: 26px;
       border-radius: 999px;
       background: var(--primary);
     }
 
-    /* Q&A QUIZ STAGE + 60s TIMER */
-    .game-box {
+    /* RUNNING GAME STAGE */
+    .runner-stage-box {
       background: #f8fafc;
       border: 2px solid #e2e8f0;
       border-radius: 20px;
-      padding: 16px;
+      padding: 12px;
       text-align: center;
     }
 
@@ -676,8 +766,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 13px;
-      font-weight: 800;
+      font-size: 12px;
+      font-weight: 900;
       color: var(--primary);
       margin-bottom: 8px;
     }
@@ -688,7 +778,7 @@
       padding: 4px 10px;
       border-radius: 999px;
       font-weight: 900;
-      font-size: 13px;
+      font-size: 12px;
     }
 
     .timer-pill.urgent {
@@ -702,131 +792,76 @@
       to { transform: scale(1.08); }
     }
 
-    .timer-bar-track {
-      width: 100%;
-      height: 8px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-
-    .timer-bar-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, #10b981, #3b82f6);
-      transition: width 0.3s linear, background 0.3s ease;
-    }
-
-    .game-type-badge {
-      display: inline-block;
-      background: #eef2ff;
-      color: var(--primary);
-      font-size: 11px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      padding: 4px 12px;
-      border-radius: 999px;
+    .distance-bar-wrap {
       margin-bottom: 8px;
     }
 
-    .question-card {
-      background: #ffffff;
-      border: 2px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 14px 12px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-    }
-
-    .question-clue {
-      font-size: 32px;
-      margin-bottom: 6px;
-      line-height: 1.2;
-    }
-
-    .game-prompt {
-      font-size: 18px;
-      font-weight: 900;
-      color: var(--text);
-      line-height: 1.35;
-    }
-
-    /* BIG KID-FRIENDLY ANSWER TILES (2x2 GRID) */
-    .qa-options-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .qa-tile {
-      min-height: 84px;
-      border-radius: 18px;
-      border: 3px solid #cbd5e1;
-      background: #ffffff;
-      padding: 10px 8px;
+    .distance-labels {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .distance-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .distance-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #f59e0b);
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid #cbd5e1;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+      touch-action: manipulation;
+    }
+
+    #runnerCanvas {
+      display: block;
+      width: 100%;
+      height: 250px;
       cursor: pointer;
-      box-shadow: 0 4px 0 #cbd5e1;
-      transition: transform 0.12s, background 0.15s, border-color 0.15s;
     }
 
-    .qa-tile:active {
-      transform: scale(0.96);
+    .jump-controls-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
     }
 
-    .qa-tile .opt-icon {
-      font-size: 30px;
-      line-height: 1.1;
-    }
-
-    .qa-tile .opt-text {
-      font-size: 15px;
+    .jump-big-btn {
+      flex: 2;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      border: none;
+      border-radius: 16px;
+      padding: 13px;
+      font-size: 16px;
       font-weight: 900;
-      color: var(--text);
-      line-height: 1.2;
+      box-shadow: 0 4px 0 #047857;
+      cursor: pointer;
     }
 
-    .qa-tile.ok {
-      background: #d1fae5;
-      border-color: var(--success);
-      box-shadow: 0 4px 0 #059669;
-      animation: popScale 0.3s ease;
+    .jump-big-btn:active {
+      transform: translateY(2px);
     }
 
-    .qa-tile.ok .opt-text {
-      color: #065f46;
-    }
-
-    .qa-tile.no {
-      background: #fee2e2;
-      border-color: var(--danger);
-      box-shadow: 0 4px 0 #dc2626;
-      animation: shakeTile 0.32s ease;
-    }
-
-    .qa-tile.no .opt-text {
-      color: #991b1b;
-    }
-
-    @keyframes popScale {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.07); }
-      100% { transform: scale(1); }
-    }
-
-    @keyframes shakeTile {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
-    }
-
-    /* LEVEL CELEBRATION & TIME-UP OVERLAY */
+    /* CELEBRATION & OUT OVERLAY */
     #celebrationOverlay {
       position: absolute;
       inset: 0;
@@ -864,14 +899,14 @@
     }
 
     .celebration-trophy {
-      font-size: 62px;
+      font-size: 60px;
       line-height: 1.1;
       margin-bottom: 8px;
       animation: floatBounce 1.4s infinite ease-in-out;
     }
 
     .celebration-title {
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 900;
       color: var(--primary);
     }
@@ -1004,7 +1039,7 @@
       z-index: 4;
     }
 
-    /* INNOVATIVE REWARDS TAB: 20-LEVEL MEDALS NEXT TO NAME */
+    /* REWARDS TAB: EVERY 20 LEVELS MEDAL NEXT TO NAME */
     .medal-showcase-banner {
       background: linear-gradient(135deg, #eef2ff 0%, #fae8ff 100%);
       border: 2px solid #c7d2fe;
@@ -1167,7 +1202,7 @@
     <label class="form-label" for="kidNameInput">Enter your Name</label>
     <input type="text" id="kidNameInput" class="name-input" placeholder="Type your name..." maxlength="18" />
 
-    <label class="form-label">Edit your Profile (Choose a Cartoon Icon)</label>
+    <label class="form-label">Edit your Profile (Choose a Runner Icon)</label>
     <div class="avatar-category-tabs" id="avatarCatTabs">
       <button type="button" class="cat-pill active" onclick="filterAvatars('all', this)">All</button>
       <button type="button" class="cat-pill" onclick="filterAvatars('girl', this)">Girl</button>
@@ -1179,7 +1214,7 @@
     <div class="avatar-picker-grid" id="avatarPickerGrid"></div>
 
     <button type="button" class="btn btn-primary" onclick="saveProfileAndEnter()">
-      Save &amp; Go Inside ▶
+      Save &amp; Start Running ▶
     </button>
   </div>
 
@@ -1206,9 +1241,9 @@
           <div>
             <div class="player-name-line">
               <span class="player-name" id="headerName">Explorer</span>
-              <span class="name-medal-pill" id="headerNameMedal" style="display: none;">🏅 Medal</span>
+              <span class="name-medal-pill" id="headerNameMedal" style="display: none;">🏅</span>
             </div>
-            <div class="player-sub" id="headerLevelMastery">Level 1 • Star Rookie</div>
+            <div class="player-sub" id="headerLevelMastery">Level 1 • Jungle World</div>
           </div>
         </div>
         <button type="button" class="edit-profile-mini-btn" onclick="openProfileEditor()">
@@ -1220,7 +1255,7 @@
     <!-- Navigation Tabs -->
     <nav class="tab-bar">
       <button type="button" class="tab-btn active" onclick="switchTab('playPanel', this)">
-        <span class="ic">🎮</span>Play
+        <span class="ic">🏃</span>Play
       </button>
       <button type="button" class="tab-btn" onclick="switchTab('dailyPanel', this)">
         <span class="ic">🎡</span>Daily Spin
@@ -1236,49 +1271,59 @@
     <!-- Main Body -->
     <main class="screen-body">
 
-      <!-- PLAY TAB: 20 LEVELS PER PAGE + DOTS + 60s Q&A -->
+      <!-- PLAY TAB: 4-WORLD 20-LEVEL GRID + RUNNING GAME -->
       <section id="playPanel" class="tab-panel active">
         <div id="levelMapContainer">
-          <div class="page-header-row">
+          <div class="world-banner-card jungle" id="worldBannerCard">
             <div>
-              <div class="page-title" id="mapPageHeading">Page 1</div>
-              <div class="page-range" id="mapPageRange">Levels 1 – 20</div>
+              <div class="page-title" id="mapPageHeading">🌴 Jungle Adventure</div>
+              <div class="page-range" id="mapPageRange">Page 1 • Levels 1 – 20</div>
             </div>
-            <button type="button" class="btn btn-success btn-sm" onclick="playCurrentUnlockedLevel()">
+            <button type="button" class="btn btn-sm" style="background:#ffffff;color:#0f172a;" onclick="playCurrentUnlockedLevel()">
               ▶ Level <span id="quickPlayLvl">1</span>
             </button>
           </div>
 
           <div class="levels-20-grid" id="levels20Grid"></div>
 
-          <!-- Pagination Dots -->
-          <div class="pagination-dots" id="paginationDots"></div>
+          <!-- Pagination Dots + Arrows (Supports 80+ Infinite Levels) -->
+          <div class="pagination-bar">
+            <button type="button" class="page-arrow-btn" id="prevPageBtn" onclick="changeMapPage(-1)">‹</button>
+            <div class="pagination-dots" id="paginationDots"></div>
+            <button type="button" class="page-arrow-btn" id="nextPageBtn" onclick="changeMapPage(1)">›</button>
+          </div>
         </div>
 
-        <!-- Active 60-Second English Question & Answer Stage -->
-        <div id="miniGameStage" class="game-box" style="display: none;">
+        <!-- Active 60-Second Running Game Stage -->
+        <div id="miniGameStage" class="runner-stage-box" style="display: none;">
           <div class="game-meta">
-            <span id="activeLevelLabel">Level 1</span>
+            <span id="activeLevelLabel">Level 1 • Jungle</span>
             <span class="timer-pill" id="levelTimerText">⏱️ 60s</span>
-            <span id="activeStepLabel">Question 1 / 3</span>
+            <span id="runCoinsCollected">🪙 +0</span>
           </div>
 
-          <div class="timer-bar-track">
-            <div class="timer-bar-fill" id="levelTimerBar"></div>
+          <div class="distance-bar-wrap">
+            <div class="distance-labels">
+              <span id="runTierLabel">🌱 Very Easy</span>
+              <span id="runDistanceText">0m / 300m 🏁</span>
+            </div>
+            <div class="distance-track">
+              <div class="distance-fill" id="runDistanceBar"></div>
+            </div>
           </div>
 
-          <div class="game-type-badge" id="gameCategoryBadge">Animals</div>
-
-          <div class="question-card">
-            <div class="question-clue" id="questionClueEmoji">🦁</div>
-            <div class="game-prompt" id="activeGamePrompt">Which animal is the King of the Jungle?</div>
+          <div class="canvas-wrapper">
+            <canvas id="runnerCanvas" width="420" height="250"></canvas>
           </div>
 
-          <div class="qa-options-grid" id="qaOptionsGrid"></div>
-
-          <button type="button" class="btn btn-sm" style="margin-top: 14px; background: #e2e8f0; width: 100%;" onclick="closeMiniGame()">
-            ⬅ Back to Levels
-          </button>
+          <div class="jump-controls-row">
+            <button type="button" class="jump-big-btn" id="jumpActionBtn">
+              ⬆️ TAP TO JUMP
+            </button>
+            <button type="button" class="btn btn-sm" style="background: #e2e8f0; color: #334155;" onclick="closeRunnerGame()">
+              ⬅ Map
+            </button>
+          </div>
         </div>
       </section>
 
@@ -1314,7 +1359,7 @@
         </div>
       </section>
 
-      <!-- INNOVATIVE REWARDS TAB: 20-LEVEL MEDALS NEXT TO NAME -->
+      <!-- REWARDS TAB: EVERY 20 LEVELS MEDAL NEXT TO NAME -->
       <section id="rewardsPanel" class="tab-panel">
         <div class="medal-showcase-banner">
           <div class="medal-name-preview" id="rewardsNamePreview">
@@ -1330,7 +1375,7 @@
         </div>
 
         <div class="reward-section-title">🏅 Every 20 Levels Medal</div>
-        <div class="reward-section-sub">Every 20 levels unlocks a medal and shines right next to your name! Tap any unlocked medal to wear it.</div>
+        <div class="reward-section-sub">Complete every 20 levels to unlock a medal and wear it next to your name!</div>
         <div class="badge-row" id="milestoneTrophiesGrid"></div>
       </section>
 
@@ -1338,7 +1383,7 @@
       <section id="parentPanel" class="tab-panel">
         <div class="parent-card">
           <h4>⭐ Bonus Coins</h4>
-          <p style="font-size: 12px; color: var(--muted);">Quick bonus coins for your kid.</p>
+          <p style="font-size: 12px; color: var(--muted);">Add bonus coins for your child.</p>
           <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;">
             <button type="button" class="btn btn-success btn-sm" onclick="giveParentCoins(10, 'Bonus')">+10 Coins</button>
             <button type="button" class="btn btn-success btn-sm" onclick="giveParentCoins(25, 'Bonus')">+25 Coins</button>
@@ -1348,7 +1393,7 @@
         <div class="parent-card">
           <h4>🔄 Progress Reset</h4>
           <p style="font-size: 12px; color: var(--muted);">
-            Current Level: <strong id="parentCurrentLvlText">1</strong>
+            Current Unlocked Level: <strong id="parentCurrentLvlText">1</strong>
           </p>
           <div style="margin-top: 8px;">
             <button type="button" class="btn btn-sm" style="background: #fee2e2; color: #b91c1c;" onclick="resetGameData()">
@@ -1361,12 +1406,12 @@
     </main>
   </div>
 
-  <!-- CELEBRATION & TIME-UP OVERLAY -->
+  <!-- CELEBRATION & RETRY OVERLAY -->
   <div id="celebrationOverlay">
     <div class="celebration-card">
       <div class="celebration-trophy" id="celEmoji">🏆</div>
-      <div class="celebration-title" id="celTitle">Level Complete!</div>
-      <div class="celebration-sub" id="celSub">Awesome job! You beat the clock!</div>
+      <div class="celebration-title" id="celTitle">Finish Line Reached!</div>
+      <div class="celebration-sub" id="celSub">Awesome run!</div>
       <div class="celebration-reward-pill" id="celRewardPill">🪙 +10 Coins</div>
       <button type="button" class="btn btn-primary" id="celActionBtn" onclick="closeCelebrationOverlay()">
         Continue ▶
@@ -1380,7 +1425,6 @@
 
 <script>
   const LEVELS_PER_PAGE = 20;
-  const TOTAL_PAGES_SHOWN = 4;
   const LEVEL_DURATION_SECONDS = 60;
   const COINS_PER_LEVEL = 10;
   const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
@@ -1404,147 +1448,56 @@
     { id: "f4", emoji: "🌺", name: "Hibiscus", cat: "flower" }
   ];
 
-  const QUESTIONS_BANK = [
+  // 4-World Cycle: Jungle -> Village -> Cute Spooky -> Space (Loops endlessly after Level 80!)
+  const WORLD_THEMES = [
     {
-      cat: "Animals",
-      clue: "🐾",
-      q: "Which animal says 'Meow'?",
-      options: [
-        { icon: "🐱", text: "Cat", correct: true },
-        { icon: "🐶", text: "Dog", correct: false },
-        { icon: "🐄", text: "Cow", correct: false },
-        { icon: "🦆", text: "Duck", correct: false }
-      ]
+      key: "jungle",
+      name: "Jungle Adventure",
+      icon: "🌴",
+      skyTop: "#bae6fd",
+      skyBottom: "#dcfce7",
+      groundColor: "#15803d",
+      groundTop: "#22c55e",
+      scenery: ["🌴", "🌿", "🌺", "🦜"],
+      obstacles: ["🪨", "🪵", "🦀", "🌵"],
+      collectible: "🍌"
     },
     {
-      cat: "Animals",
-      clue: "👑",
-      q: "Which animal is called the King of the Jungle?",
-      options: [
-        { icon: "🦁", text: "Lion", correct: true },
-        { icon: "🐰", text: "Rabbit", correct: false },
-        { icon: "🐸", text: "Frog", correct: false },
-        { icon: "🐑", text: "Sheep", correct: false }
-      ]
+      key: "village",
+      name: "Sunny Village",
+      icon: "🏡",
+      skyTop: "#fef08a",
+      skyBottom: "#fde68a",
+      groundColor: "#b45309",
+      groundTop: "#65a30d",
+      scenery: ["🏡", "🌻", "🌳", "☁️"],
+      obstacles: ["🌾", "🚧", "🪣", "🦔"],
+      collectible: "🍎"
     },
     {
-      cat: "Fruits",
-      clue: "🍌",
-      q: "What color is a ripe banana?",
-      options: [
-        { icon: "💛", text: "Yellow", correct: true },
-        { icon: "💙", text: "Blue", correct: false },
-        { icon: "💜", text: "Purple", correct: false },
-        { icon: "🖤", text: "Black", correct: false }
-      ]
+      key: "spooky",
+      name: "Cute Spooky Night",
+      icon: "🎃",
+      skyTop: "#311042",
+      skyBottom: "#6b21a8",
+      groundColor: "#3b0764",
+      groundTop: "#9333ea",
+      scenery: ["🌕", "🏰", "✨", "🦇"],
+      obstacles: ["🎃", "👻", "🕸️", "🕯️"],
+      collectible: "🍬"
     },
     {
-      cat: "Space",
-      clue: "☀️",
-      q: "What shines bright in the sky during the day?",
-      options: [
-        { icon: "☀️", text: "The Sun", correct: true },
-        { icon: "🌙", text: "The Moon", correct: false },
-        { icon: "❄️", text: "Snowflake", correct: false },
-        { icon: "🕯️", text: "Candle", correct: false }
-      ]
-    },
-    {
-      cat: "Counting",
-      clue: "⭐ ⭐ ⭐ ⭐",
-      q: "How many stars do you see above?",
-      options: [
-        { icon: "4️⃣", text: "4 Stars", correct: true },
-        { icon: "2️⃣", text: "2 Stars", correct: false },
-        { icon: "6️⃣", text: "6 Stars", correct: false },
-        { icon: "7️⃣", text: "7 Stars", correct: false }
-      ]
-    },
-    {
-      cat: "Vehicles",
-      clue: "☁️",
-      q: "Which vehicle flies high in the sky?",
-      options: [
-        { icon: "✈️", text: "Airplane", correct: true },
-        { icon: "🚌", text: "School Bus", correct: false },
-        { icon: "🚢", text: "Ship", correct: false },
-        { icon: "🚲", text: "Bicycle", correct: false }
-      ]
-    },
-    {
-      cat: "Animals",
-      clue: "🌊",
-      q: "Which animal lives in water and swims with fins?",
-      options: [
-        { icon: "🐠", text: "Fish", correct: true },
-        { icon: "🐒", text: "Monkey", correct: false },
-        { icon: "🐎", text: "Horse", correct: false },
-        { icon: "🐔", text: "Hen", correct: false }
-      ]
-    },
-    {
-      cat: "Nature",
-      clue: "🌈",
-      q: "How many colors are in a rainbow?",
-      options: [
-        { icon: "7️⃣", text: "7 Colors", correct: true },
-        { icon: "2️⃣", text: "2 Colors", correct: false },
-        { icon: "1️⃣", text: "1 Color", correct: false },
-        { icon: "1️⃣0️⃣", text: "10 Colors", correct: false }
-      ]
-    },
-    {
-      cat: "Fruits",
-      clue: "🍓",
-      q: "Which one of these is a sweet fruit?",
-      options: [
-        { icon: "🍎", text: "Apple", correct: true },
-        { icon: "🥕", text: "Carrot", correct: false },
-        { icon: "🥦", text: "Broccoli", correct: false },
-        { icon: "🥔", text: "Potato", correct: false }
-      ]
-    },
-    {
-      cat: "Animals",
-      clue: "🐘",
-      q: "Which land animal has a long trunk and big ears?",
-      options: [
-        { icon: "🐘", text: "Elephant", correct: true },
-        { icon: "🦒", text: "Giraffe", correct: false },
-        { icon: "🦓", text: "Zebra", correct: false },
-        { icon: "🐢", text: "Turtle", correct: false }
-      ]
-    },
-    {
-      cat: "Colors",
-      clue: "🌿",
-      q: "What color are most tree leaves?",
-      options: [
-        { icon: "💚", text: "Green", correct: true },
-        { icon: "🩷", text: "Pink", correct: false },
-        { icon: "🧡", text: "Orange", correct: false },
-        { icon: "🤍", text: "White", correct: false }
-      ]
-    },
-    {
-      cat: "Numbers",
-      clue: "🔢",
-      q: "What is 3 + 2?",
-      options: [
-        { icon: "5️⃣", text: "5", correct: true },
-        { icon: "4️⃣", text: "4", correct: false },
-        { icon: "6️⃣", text: "6", correct: false },
-        { icon: "7️⃣", text: "7", correct: false }
-      ]
+      key: "space",
+      name: "Cosmic Space",
+      icon: "🚀",
+      skyTop: "#090d2e",
+      skyBottom: "#1e3a8a",
+      groundColor: "#1e1b4b",
+      groundTop: "#38bdf8",
+      scenery: ["🪐", "⭐", "🌙", "🛸"],
+      obstacles: ["☄️", "🛰️", "👾", "🔮"],
+      collectible: "⭐"
     }
-  ];
-
-  // Every 20 levels unlocks a medal (reached once unlockedLevel > 20, 40, 60, 80)
-  const TWENTY_LEVEL_MEDALS = [
-    { reqCompleted: 20, icon: "🏅", title: "20-Level Medal" },
-    { reqCompleted: 40, icon: "🥈", title: "40-Level Medal" },
-    { reqCompleted: 60, icon: "🥇", title: "60-Level Medal" },
-    { reqCompleted: 80, icon: "👑", title: "80-Level Medal" }
   ];
 
   const WHEEL_PRIZES = [
@@ -1556,7 +1509,7 @@
     { label: "+1 Level!", coins: 10, levelBoost: 1 }
   ];
 
-  const STORAGE_KEY = "starquest_kids_medals_v5";
+  const STORAGE_KEY = "starquest_kids_runner_v6";
 
   let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
     profileCompleted: false,
@@ -1576,17 +1529,26 @@
   let wheelAngle = 0;
   let isSpinning = false;
 
-  // Q&A Session & 60s Timer state
+  // Running Game Engine State
   let playingLevel = 1;
-  let gameRound = 1;
-  let totalGameRounds = 3;
   let secondsLeft = LEVEL_DURATION_SECONDS;
   let levelTimerInterval = null;
-  let levelQuestionDeck = [];
-  let lockAnswerClick = false;
+  let runnerAnimId = null;
+  let runnerActive = false;
+
+  let playerObj = { x: 64, y: 175, vy: 0, width: 34, height: 34, grounded: true, jumpCount: 0 };
+  let obstaclesList = [];
+  let itemsList = [];
+  let sceneryList = [];
+  let distanceTraveled = 0;
+  let targetDistance = 300;
+  let runSpeed = 4.2;
+  let runBonusCoins = 0;
+  let spawnCooldown = 0;
+  let currentWorld = WORLD_THEMES[0];
 
   // ==========================================
-  // BUILT-IN SOUND EFFECTS (WEB AUDIO API)
+  // WEB AUDIO SOUND EFFECTS
   // ==========================================
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   let audioCtx = null;
@@ -1610,19 +1572,21 @@
   }
 
   function playPopSound() { playTone(580, "sine", 0.09, 0, 0.12); }
-  function playCorrectSound() {
-    playTone(523.25, "triangle", 0.12, 0, 0.16);
-    playTone(783.99, "triangle", 0.18, 0.09, 0.16);
+  function playJumpSound() {
+    playTone(360, "sine", 0.11, 0, 0.14);
+    playTone(540, "sine", 0.12, 0.05, 0.12);
   }
-  function playWrongSound() { playTone(210, "sawtooth", 0.18, 0, 0.12); }
+  function playCoinSound() {
+    playTone(784, "triangle", 0.09, 0, 0.14);
+    playTone(1046.5, "triangle", 0.14, 0.06, 0.14);
+  }
+  function playWrongSound() { playTone(190, "sawtooth", 0.22, 0, 0.14); }
   function playTickSound() { playTone(880, "sine", 0.05, 0, 0.06); }
   function playCelebrationFanfare() {
     playTone(523.25, "triangle", 0.14, 0.00, 0.18);
     playTone(659.25, "triangle", 0.14, 0.11, 0.18);
     playTone(783.99, "triangle", 0.16, 0.22, 0.18);
     playTone(1046.50, "triangle", 0.35, 0.34, 0.20);
-    playTone(783.99, "sine", 0.14, 0.52, 0.14);
-    playTone(1046.50, "triangle", 0.45, 0.64, 0.22);
   }
 
   function toggleSound() {
@@ -1637,13 +1601,84 @@
     refreshAllUI();
   }
 
+  // World & Difficulty Helpers (Works infinitely beyond Level 80!)
+  function getWorldForPage(pageNum) {
+    const idx = (pageNum - 1) % WORLD_THEMES.length;
+    const cycle = Math.floor((pageNum - 1) / WORLD_THEMES.length);
+    const base = WORLD_THEMES[idx];
+    return {
+      ...base,
+      displayTitle: cycle > 0 ? `${base.icon} Star ${base.name} ${cycle + 1}` : `${base.icon} ${base.name}`,
+      cycleBoost: cycle
+    };
+  }
+
+  function getWorldForLevel(lvl) {
+    return getWorldForPage(getPageForLevel(lvl));
+  }
+
+  function getLevelConfig(lvl) {
+    const withinWorld = ((lvl - 1) % 20) + 1; // 1 to 20 inside each world
+    const cycle = Math.floor((lvl - 1) / 80);
+
+    let tierName = "🌱 Very Easy";
+    let baseSpeed = 4.0;
+    let dist = 280;
+    let gapFrames = 88;
+
+    if (withinWorld >= 6 && withinWorld <= 10) {
+      tierName = "☀️ Easy";
+      baseSpeed = 4.7;
+      dist = 350;
+      gapFrames = 78;
+    } else if (withinWorld >= 11 && withinWorld <= 15) {
+      tierName = "⚡ Medium";
+      baseSpeed = 5.5;
+      dist = 430;
+      gapFrames = 68;
+    } else if (withinWorld >= 16) {
+      tierName = "🔥 Pro Run";
+      baseSpeed = 6.3;
+      dist = 520;
+      gapFrames = 58;
+    }
+
+    // Gentle step-up within every 5 levels + infinite cycle scaling
+    const fineStep = ((withinWorld - 1) % 5) * 0.14;
+    return {
+      withinWorld,
+      tierName,
+      speed: baseSpeed + fineStep + (cycle * 0.45),
+      targetDistance: dist + (((withinWorld - 1) % 5) * 15),
+      gapFrames: Math.max(46, gapFrames - (cycle * 4))
+    };
+  }
+
+  // Every 20 Levels Medal Logic (Supports 20, 40, 60, 80, 100, 120...)
   function getCompletedLevelsCount() {
     return Math.max(0, state.unlockedLevel - 1);
   }
 
+  function getMedalCatalog() {
+    const completed = getCompletedLevelsCount();
+    const maxMilestone = Math.max(80, (Math.floor(completed / 20) + 1) * 20);
+    const icons = ["🏅", "🥈", "🥇", "👑", "💎", "🏆"];
+    const list = [];
+
+    for (let req = 20; req <= maxMilestone; req += 20) {
+      const idx = (req / 20 - 1) % icons.length;
+      list.push({
+        reqCompleted: req,
+        icon: icons[idx],
+        title: `Level ${req} Medal`
+      });
+    }
+    return list;
+  }
+
   function getUnlockedMedals() {
     const completed = getCompletedLevelsCount();
-    return TWENTY_LEVEL_MEDALS.filter(m => completed >= m.reqCompleted);
+    return getMedalCatalog().filter(m => completed >= m.reqCompleted);
   }
 
   function syncActiveNameMedal() {
@@ -1658,14 +1693,8 @@
     }
   }
 
-  function getMasteryTitle(level) {
-    const medalsCount = getUnlockedMedals().length;
-    if (medalsCount > 0) return `${medalsCount} Medal${medalsCount > 1 ? "s" : ""} Earned`;
-    return level >= 10 ? "Rising Adventurer" : "Star Rookie";
-  }
-
   function getPageForLevel(level) {
-    return Math.min(TOTAL_PAGES_SHOWN, Math.ceil(level / LEVELS_PER_PAGE));
+    return Math.max(1, Math.ceil(level / LEVELS_PER_PAGE));
   }
 
   // 1. SPLASH SCREEN FLOW
@@ -1677,8 +1706,8 @@
     const timer = setInterval(() => {
       pct += 5;
       fillEl.style.width = pct + "%";
-      if (pct === 45) statusEl.textContent = "Preparing stars & 60s quests...";
-      if (pct === 80) statusEl.textContent = "Almost ready...";
+      if (pct === 45) statusEl.textContent = "Building Jungle, Village & Space tracks...";
+      if (pct === 80) statusEl.textContent = "Ready to run!";
       if (pct >= 100) {
         clearInterval(timer);
         setTimeout(() => {
@@ -1702,7 +1731,7 @@
   }
 
   function openProfileEditor() {
-    stopLevelTimer();
+    stopRunnerLoop();
     openProfileSetup();
   }
 
@@ -1736,7 +1765,7 @@
   }
 
   function saveProfileAndEnter() {
-    playCorrectSound();
+    playCoinSound();
     const rawName = document.getElementById("kidNameInput").value.trim();
     state.playerName = rawName || "Star Kid";
     state.avatarEmoji = selectedAvatarTemp || "🦁";
@@ -1756,7 +1785,7 @@
   // 3. TAB SWITCHING
   function switchTab(panelId, btnEl) {
     playPopSound();
-    stopLevelTimer();
+    stopRunnerLoop();
 
     document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -1765,7 +1794,7 @@
     btnEl.classList.add("active");
 
     if (panelId === "playPanel") {
-      closeMiniGame();
+      closeRunnerGame();
       currentMapPage = getPageForLevel(state.unlockedLevel);
       render20LevelPage();
     }
@@ -1774,13 +1803,25 @@
     }
   }
 
-  // 4. 20-LEVEL PAGINATED MAP + DOTS
+  // 4. ATTRACTIVE 20-LEVEL WORLD MAP + INFINITE PAGINATION
+  function changeMapPage(delta) {
+    const maxAccessiblePage = Math.max(4, getPageForLevel(state.unlockedLevel));
+    const target = currentMapPage + delta;
+    if (target < 1 || target > maxAccessiblePage) return;
+    playPopSound();
+    currentMapPage = target;
+    render20LevelPage();
+  }
+
   function render20LevelPage() {
     const startLvl = (currentMapPage - 1) * LEVELS_PER_PAGE + 1;
     const endLvl = currentMapPage * LEVELS_PER_PAGE;
+    const world = getWorldForPage(currentMapPage);
 
-    document.getElementById("mapPageHeading").textContent = `Page ${currentMapPage}`;
-    document.getElementById("mapPageRange").textContent = `Levels ${startLvl} – ${endLvl}`;
+    const banner = document.getElementById("worldBannerCard");
+    banner.className = `world-banner-card ${world.key}`;
+    document.getElementById("mapPageHeading").textContent = world.displayTitle;
+    document.getElementById("mapPageRange").textContent = `Page ${currentMapPage} • Levels ${startLvl} – ${endLvl}`;
     document.getElementById("quickPlayLvl").textContent = state.unlockedLevel;
 
     const grid = document.getElementById("levels20Grid");
@@ -1789,19 +1830,31 @@
     for (let lvl = startLvl; lvl <= endLvl; lvl++) {
       const tile = document.createElement("button");
       tile.type = "button";
-      tile.className = "lvl-tile";
+      tile.className = `lvl-tile ${world.key}`;
 
       if (lvl < state.unlockedLevel) {
         tile.classList.add("done");
-        tile.innerHTML = `<span class="lvl-num">${lvl}</span><span class="lvl-status">⭐ Done</span>`;
-        tile.onclick = () => startLevelGame(lvl);
+        tile.innerHTML = `
+          <span class="lvl-top-tag">${world.icon} CLEAR</span>
+          <span class="lvl-num">${lvl}</span>
+          <span class="lvl-stars">⭐⭐⭐</span>
+        `;
+        tile.onclick = () => startRunnerLevel(lvl);
       } else if (lvl === state.unlockedLevel) {
         tile.classList.add("current");
-        tile.innerHTML = `<span class="lvl-num">${lvl}</span><span class="lvl-status">▶ 60s</span>`;
-        tile.onclick = () => startLevelGame(lvl);
+        tile.innerHTML = `
+          <span class="lvl-top-tag">▶ RUN</span>
+          <span class="lvl-num">${lvl}</span>
+          <span class="lvl-stars">${world.icon} GO!</span>
+        `;
+        tile.onclick = () => startRunnerLevel(lvl);
       } else {
         tile.classList.add("locked");
-        tile.innerHTML = `<span class="lvl-num">${lvl}</span><span class="lvl-status">🔒</span>`;
+        tile.innerHTML = `
+          <span class="lvl-top-tag">LOCKED</span>
+          <span class="lvl-num">${lvl}</span>
+          <span class="lvl-stars">🔒</span>
+        `;
         tile.disabled = true;
       }
 
@@ -1815,7 +1868,14 @@
     const dotsWrap = document.getElementById("paginationDots");
     dotsWrap.innerHTML = "";
 
-    for (let p = 1; p <= TOTAL_PAGES_SHOWN; p++) {
+    const totalPages = Math.max(4, getPageForLevel(state.unlockedLevel));
+    document.getElementById("prevPageBtn").disabled = currentMapPage <= 1;
+    document.getElementById("nextPageBtn").disabled = currentMapPage >= totalPages;
+
+    const windowStart = Math.max(1, Math.min(currentMapPage - 1, totalPages - 3));
+    const windowEnd = Math.min(totalPages, windowStart + 3);
+
+    for (let p = windowStart; p <= windowEnd; p++) {
       const dot = document.createElement("button");
       dot.type = "button";
       dot.className = "dot-btn" + (p === currentMapPage ? " active" : "");
@@ -1831,161 +1891,297 @@
 
   function playCurrentUnlockedLevel() {
     currentMapPage = getPageForLevel(state.unlockedLevel);
-    startLevelGame(state.unlockedLevel);
+    startRunnerLevel(state.unlockedLevel);
   }
 
   // ==========================================
-  // 5. 60-SECOND TIMER & ENGLISH Q&A ROUNDS
+  // 5. RUNNING GAME ENGINE (JUNGLE / VILLAGE / SPOOKY / SPACE)
   // ==========================================
-  function startLevelTimer() {
-    stopLevelTimer();
-    secondsLeft = LEVEL_DURATION_SECONDS;
-    updateTimerUI();
+  const canvas = document.getElementById("runnerCanvas");
+  const ctx = canvas.getContext("2d");
+  const GROUND_Y = 205;
 
-    levelTimerInterval = setInterval(() => {
-      secondsLeft--;
-      updateTimerUI();
-
-      if (secondsLeft <= 10 && secondsLeft > 0) {
-        playTickSound();
-      }
-
-      if (secondsLeft <= 0) {
-        stopLevelTimer();
-        handleTimeUp();
-      }
-    }, 1000);
+  function triggerJump() {
+    if (!runnerActive) return;
+    if (playerObj.jumpCount < 2) {
+      playerObj.vy = playerObj.jumpCount === 0 ? -11.8 : -10.2;
+      playerObj.grounded = false;
+      playerObj.jumpCount++;
+      playJumpSound();
+    }
   }
 
-  function stopLevelTimer() {
+  canvas.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    triggerJump();
+  });
+
+  document.getElementById("jumpActionBtn").addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    triggerJump();
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if ((e.code === "Space" || e.code === "ArrowUp") && runnerActive) {
+      e.preventDefault();
+      triggerJump();
+    }
+  });
+
+  function startRunnerLevel(lvl) {
+    playPopSound();
+    playingLevel = lvl;
+    currentWorld = getWorldForLevel(lvl);
+    const cfg = getLevelConfig(lvl);
+
+    runSpeed = cfg.speed;
+    targetDistance = cfg.targetDistance;
+    distanceTraveled = 0;
+    runBonusCoins = 0;
+    spawnCooldown = 45;
+
+    playerObj = { x: 64, y: GROUND_Y - 34, vy: 0, width: 34, height: 34, grounded: true, jumpCount: 0 };
+    obstaclesList = [];
+    itemsList = [];
+    sceneryList = [
+      { x: 110, y: 65, icon: currentWorld.scenery[0] },
+      { x: 260, y: 52, icon: currentWorld.scenery[1] },
+      { x: 390, y: 74, icon: currentWorld.scenery[2] }
+    ];
+
+    document.getElementById("levelMapContainer").style.display = "none";
+    document.getElementById("miniGameStage").style.display = "block";
+    document.getElementById("activeLevelLabel").textContent = `Level ${playingLevel} • ${currentWorld.icon}`;
+    document.getElementById("runTierLabel").textContent = cfg.tierName;
+    document.getElementById("runCoinsCollected").textContent = "🪙 +0";
+
+    startLevelTimer();
+    runnerActive = true;
+    if (runnerAnimId) cancelAnimationFrame(runnerAnimId);
+    runnerAnimId = requestAnimationFrame(runnerLoop);
+  }
+
+  function stopRunnerLoop() {
+    runnerActive = false;
+    if (runnerAnimId) {
+      cancelAnimationFrame(runnerAnimId);
+      runnerAnimId = null;
+    }
     if (levelTimerInterval) {
       clearInterval(levelTimerInterval);
       levelTimerInterval = null;
     }
   }
 
-  function updateTimerUI() {
-    const pill = document.getElementById("levelTimerText");
-    const bar = document.getElementById("levelTimerBar");
-    pill.textContent = `⏱️ ${secondsLeft}s`;
-
-    const pct = Math.max(0, (secondsLeft / LEVEL_DURATION_SECONDS) * 100);
-    bar.style.width = pct + "%";
-
-    if (secondsLeft <= 10) {
-      pill.classList.add("urgent");
-      bar.style.background = "#ef4444";
-    } else {
-      pill.classList.remove("urgent");
-      bar.style.background = "linear-gradient(90deg, #10b981, #3b82f6)";
-    }
-  }
-
-  function handleTimeUp() {
-    playWrongSound();
-    const overlay = document.getElementById("celebrationOverlay");
-    clearConfetti();
-    document.getElementById("celEmoji").textContent = "⏰";
-    document.getElementById("celTitle").textContent = "Time's Up!";
-    document.getElementById("celSub").textContent = `60 seconds finished on Level ${playingLevel}. Try again to win +10 Coins!`;
-    document.getElementById("celRewardPill").textContent = "⏱️ 60s Challenge";
-    const btn = document.getElementById("celActionBtn");
-    btn.textContent = "Try Level Again 🔄";
-    btn.onclick = () => {
-      overlay.classList.remove("active");
-      startLevelGame(playingLevel);
-    };
-    overlay.classList.add("active");
-  }
-
-  function pickQuestionsForLevel(lvl) {
-    const total = QUESTIONS_BANK.length;
-    const startIdx = ((lvl - 1) * 3) % total;
-    const selected = [];
-    for (let i = 0; i < totalGameRounds; i++) {
-      selected.push(QUESTIONS_BANK[(startIdx + i) % total]);
-    }
-    return selected;
-  }
-
-  function startLevelGame(lvl) {
-    playPopSound();
-    playingLevel = lvl;
-    gameRound = 1;
-    totalGameRounds = 3;
-    lockAnswerClick = false;
-    levelQuestionDeck = pickQuestionsForLevel(lvl);
-
-    document.getElementById("levelMapContainer").style.display = "none";
-    document.getElementById("miniGameStage").style.display = "block";
-    document.getElementById("activeLevelLabel").textContent = `Level ${playingLevel}`;
-
-    startLevelTimer();
-    renderQuestionRound();
-  }
-
-  function closeMiniGame() {
-    stopLevelTimer();
+  function closeRunnerGame() {
+    stopRunnerLoop();
     document.getElementById("miniGameStage").style.display = "none";
     document.getElementById("levelMapContainer").style.display = "block";
     render20LevelPage();
   }
 
-  function renderQuestionRound() {
-    lockAnswerClick = false;
-    const item = levelQuestionDeck[gameRound - 1];
+  function startLevelTimer() {
+    if (levelTimerInterval) clearInterval(levelTimerInterval);
+    secondsLeft = LEVEL_DURATION_SECONDS;
+    updateTimerUI();
 
-    document.getElementById("activeStepLabel").textContent = `Question ${gameRound} / ${totalGameRounds}`;
-    document.getElementById("gameCategoryBadge").textContent = item.cat;
-    document.getElementById("questionClueEmoji").textContent = item.clue;
-    document.getElementById("activeGamePrompt").textContent = item.q;
-
-    const grid = document.getElementById("qaOptionsGrid");
-    grid.innerHTML = "";
-
-    const shuffledOptions = [...item.options].sort(() => Math.random() - 0.5);
-
-    shuffledOptions.forEach(opt => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "qa-tile";
-      btn.innerHTML = `
-        <span class="opt-icon">${opt.icon}</span>
-        <span class="opt-text">${opt.text}</span>
-      `;
-      btn.onclick = () => handleAnswerTap(btn, opt.correct);
-      grid.appendChild(btn);
-    });
+    levelTimerInterval = setInterval(() => {
+      secondsLeft--;
+      updateTimerUI();
+      if (secondsLeft <= 10 && secondsLeft > 0) playTickSound();
+      if (secondsLeft <= 0) {
+        handleRunnerOut("⏰ Time's Up!", "60 seconds finished before reaching the Finish Flag!");
+      }
+    }, 1000);
   }
 
-  function handleAnswerTap(btn, isCorrect) {
-    if (lockAnswerClick) return;
+  function updateTimerUI() {
+    const pill = document.getElementById("levelTimerText");
+    pill.textContent = `⏱️ ${secondsLeft}s`;
+    if (secondsLeft <= 10) {
+      pill.classList.add("urgent");
+    } else {
+      pill.classList.remove("urgent");
+    }
+  }
 
-    if (!isCorrect) {
-      playWrongSound();
-      btn.classList.remove("no");
-      void btn.offsetWidth;
-      btn.classList.add("no");
-      setTimeout(() => btn.classList.remove("no"), 400);
+  function runnerLoop() {
+    if (!runnerActive) return;
+
+    const cfg = getLevelConfig(playingLevel);
+
+    // Update Distance toward Finish Flag
+    distanceTraveled += runSpeed * 0.14;
+    const pct = Math.min(100, Math.round((distanceTraveled / targetDistance) * 100));
+    document.getElementById("runDistanceBar").style.width = pct + "%";
+    document.getElementById("runDistanceText").textContent = `${Math.min(targetDistance, Math.floor(distanceTraveled))}m / ${targetDistance}m 🏁`;
+
+    // Player Jump Physics
+    playerObj.vy += 0.62;
+    playerObj.y += playerObj.vy;
+    if (playerObj.y >= GROUND_Y - playerObj.height) {
+      playerObj.y = GROUND_Y - playerObj.height;
+      playerObj.vy = 0;
+      playerObj.grounded = true;
+      playerObj.jumpCount = 0;
+    }
+
+    // Parallax Background Scenery
+    sceneryList.forEach(sc => {
+      sc.x -= runSpeed * 0.35;
+      if (sc.x < -40) {
+        sc.x = canvas.width + 30;
+        sc.icon = currentWorld.scenery[Math.floor(Math.random() * currentWorld.scenery.length)];
+      }
+    });
+
+    // Spawn Obstacles & Collectibles (Stop spawning right before Finish Line)
+    spawnCooldown--;
+    if (spawnCooldown <= 0 && distanceTraveled < targetDistance - 35) {
+      const obsPoolSize = Math.min(currentWorld.obstacles.length, Math.ceil(cfg.withinWorld / 5));
+      const obsIcon = currentWorld.obstacles[Math.floor(Math.random() * obsPoolSize)];
+      const isFlying = cfg.withinWorld >= 12 && Math.random() < 0.28;
+
+      obstaclesList.push({
+        x: canvas.width + 20,
+        y: isFlying ? GROUND_Y - 76 : GROUND_Y - 28,
+        w: 26,
+        h: 26,
+        icon: obsIcon
+      });
+
+      // Spawn a collectible coin/fruit above or after obstacle
+      itemsList.push({
+        x: canvas.width + 45,
+        y: isFlying ? GROUND_Y - 32 : GROUND_Y - 78,
+        icon: Math.random() < 0.5 ? "🪙" : currentWorld.collectible,
+        collected: false
+      });
+
+      spawnCooldown = cfg.gapFrames + Math.floor(Math.random() * 24);
+    }
+
+    // Move Obstacles & Check Hitbox
+    for (let i = obstaclesList.length - 1; i >= 0; i--) {
+      const ob = obstaclesList[i];
+      ob.x -= runSpeed;
+
+      // Forgiving kid-friendly collision box
+      const hitX = playerObj.x + 7 < ob.x + ob.w - 4 && playerObj.x + playerObj.width - 7 > ob.x + 4;
+      const hitY = playerObj.y + 6 < ob.y + ob.h - 4 && playerObj.y + playerObj.height - 4 > ob.y + 4;
+
+      if (hitX && hitY) {
+        handleRunnerOut("💥 Oops! Hit an Obstacle!", `Watch out for ${ob.icon} and tap to jump over!`);
+        return;
+      }
+
+      if (ob.x < -40) obstaclesList.splice(i, 1);
+    }
+
+    // Move Collectibles & Check Pickup
+    for (let i = itemsList.length - 1; i >= 0; i--) {
+      const it = itemsList[i];
+      it.x -= runSpeed;
+
+      if (!it.collected) {
+        const dx = (playerObj.x + 17) - (it.x + 12);
+        const dy = (playerObj.y + 17) - (it.y + 12);
+        if (Math.hypot(dx, dy) < 30) {
+          it.collected = true;
+          runBonusCoins += 1;
+          playCoinSound();
+          document.getElementById("runCoinsCollected").textContent = `🪙 +${runBonusCoins}`;
+        }
+      }
+
+      if (it.x < -40 || it.collected) itemsList.splice(i, 1);
+    }
+
+    // Draw Frame
+    drawRunnerScene();
+
+    // Check Finish Flag Destiny!
+    if (distanceTraveled >= targetDistance) {
+      finishLevelWithCelebration();
       return;
     }
 
-    lockAnswerClick = true;
-    playCorrectSound();
-    btn.classList.add("ok");
+    runnerAnimId = requestAnimationFrame(runnerLoop);
+  }
 
-    setTimeout(() => {
-      if (gameRound < totalGameRounds) {
-        gameRound++;
-        renderQuestionRound();
-      } else {
-        finishLevelWithCelebration();
-      }
-    }, 450);
+  function drawRunnerScene() {
+    // Sky Gradient
+    const grad = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+    grad.addColorStop(0, currentWorld.skyTop);
+    grad.addColorStop(1, currentWorld.skyBottom);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Scenery Icons
+    ctx.font = "28px serif";
+    sceneryList.forEach(sc => {
+      ctx.fillText(sc.icon, sc.x, sc.y);
+    });
+
+    // Ground Track
+    ctx.fillStyle = currentWorld.groundColor;
+    ctx.fillRect(0, GROUND_Y, canvas.width, canvas.height - GROUND_Y);
+    ctx.fillStyle = currentWorld.groundTop;
+    ctx.fillRect(0, GROUND_Y, canvas.width, 8);
+
+    // Finish Flag when close to Destiny
+    const remaining = targetDistance - distanceTraveled;
+    if (remaining <= 65) {
+      const flagX = playerObj.x + (remaining * 5.2);
+      ctx.font = "40px serif";
+      ctx.fillText("🏁", flagX, GROUND_Y - 4);
+    }
+
+    // Collectibles
+    ctx.font = "24px serif";
+    itemsList.forEach(it => {
+      if (!it.collected) ctx.fillText(it.icon, it.x, it.y + 20);
+    });
+
+    // Obstacles
+    ctx.font = "28px serif";
+    obstaclesList.forEach(ob => {
+      ctx.fillText(ob.icon, ob.x, ob.y + 24);
+    });
+
+    // Kid's Chosen Runner Avatar (Flipped horizontally so it faces right ->)
+    ctx.save();
+    ctx.translate(playerObj.x + playerObj.width / 2, playerObj.y + playerObj.height / 2);
+    ctx.scale(-1, 1);
+    ctx.font = "34px serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(state.avatarEmoji, 0, 0);
+    ctx.restore();
+  }
+
+  function handleRunnerOut(title, subtitle) {
+    stopRunnerLoop();
+    playWrongSound();
+    clearConfetti();
+
+    const overlay = document.getElementById("celebrationOverlay");
+    document.getElementById("celEmoji").textContent = "💫";
+    document.getElementById("celTitle").textContent = title;
+    document.getElementById("celSub").textContent = subtitle;
+    document.getElementById("celRewardPill").textContent = `🏁 Reached ${Math.floor(distanceTraveled)}m / ${targetDistance}m`;
+
+    const btn = document.getElementById("celActionBtn");
+    btn.textContent = "Run Level Again 🔄";
+    btn.onclick = () => {
+      overlay.classList.remove("active");
+      startRunnerLevel(playingLevel);
+    };
+    overlay.classList.add("active");
   }
 
   // ==========================================
-  // 6. CELEBRATION ANIMATION & +10 COINS
+  // 6. CELEBRATION & +10 COINS + 20-LEVEL MEDAL
   // ==========================================
   function spawnConfetti() {
     const overlay = document.getElementById("celebrationOverlay");
@@ -2008,23 +2204,20 @@
   }
 
   function finishLevelWithCelebration() {
-    stopLevelTimer();
+    stopRunnerLoop();
     playCelebrationFanfare();
 
     const prevMedalsCount = getUnlockedMedals().length;
-    state.coins += COINS_PER_LEVEL;
-    const finishedLevel20 = (playingLevel === 20 && state.unlockedLevel === 20);
+    const totalEarned = COINS_PER_LEVEL + runBonusCoins;
+    state.coins += totalEarned;
+
+    const clearedPageBoundary = (playingLevel % 20 === 0 && playingLevel === state.unlockedLevel);
 
     if (playingLevel >= state.unlockedLevel) {
       state.unlockedLevel = playingLevel + 1;
     }
 
-    if (finishedLevel20) {
-      currentMapPage = 2;
-    } else {
-      currentMapPage = getPageForLevel(state.unlockedLevel);
-    }
-
+    currentMapPage = getPageForLevel(state.unlockedLevel);
     persistState();
 
     const newMedals = getUnlockedMedals();
@@ -2032,18 +2225,20 @@
       ? newMedals[newMedals.length - 1]
       : null;
 
+    const nextWorld = getWorldForLevel(state.unlockedLevel);
     const overlay = document.getElementById("celebrationOverlay");
     spawnConfetti();
-    document.getElementById("celEmoji").textContent = unlockedNewMedal ? unlockedNewMedal.icon : "🏆";
+
+    document.getElementById("celEmoji").textContent = unlockedNewMedal ? unlockedNewMedal.icon : "🏁";
     document.getElementById("celTitle").textContent = unlockedNewMedal
-      ? `New Medal Unlocked!`
-      : `Level ${playingLevel} Complete!`;
+      ? "New 20-Level Medal!"
+      : `Level ${playingLevel} Cleared!`;
     document.getElementById("celSub").textContent = unlockedNewMedal
-      ? `${unlockedNewMedal.title} added next to ${state.playerName}'s name!`
-      : finishedLevel20
-        ? "Page 1 Cleared! Moving automatically to Page 2 (Level 21)!"
-        : `Finished with ${secondsLeft}s left! Ready for Level ${state.unlockedLevel}!`;
-    document.getElementById("celRewardPill").textContent = `🪙 +${COINS_PER_LEVEL} Coins`;
+      ? `${unlockedNewMedal.title} added next to ${state.playerName}'s name! Welcome to ${nextWorld.displayTitle}!`
+      : clearedPageBoundary
+        ? `New World Unlocked: ${nextWorld.displayTitle}!`
+        : `Finish Flag reached with ${secondsLeft}s left!`;
+    document.getElementById("celRewardPill").textContent = `🪙 +${totalEarned} Coins`;
 
     const btn = document.getElementById("celActionBtn");
     btn.textContent = `Next: Level ${state.unlockedLevel} ▶`;
@@ -2056,7 +2251,7 @@
     playPopSound();
     clearConfetti();
     document.getElementById("celebrationOverlay").classList.remove("active");
-    closeMiniGame();
+    closeRunnerGame();
   }
 
   // ==========================================
@@ -2136,10 +2331,10 @@
   }
 
   // ==========================================
-  // 8. REWARDS SECTION (20-LEVEL MEDALS NEXT TO NAME)
+  // 8. REWARDS SECTION (EVERY 20 LEVELS MEDAL)
   // ==========================================
   function equipMedal(icon, title) {
-    playCorrectSound();
+    playCoinSound();
     state.equippedMedal = icon;
     persistState();
     showToast(`${icon} ${title} shown next to ${state.playerName}!`);
@@ -2154,7 +2349,7 @@
     const previewEl = document.getElementById("rewardsNamePreview");
     previewEl.innerHTML = state.equippedMedal
       ? `<span>${state.playerName}</span> <span class="name-medal-pill">${state.equippedMedal} Equipped</span>`
-      : `<span>${state.playerName}</span> <span style="font-size:12px;color:var(--muted);font-weight:700;">(Reach Level 20 for 1st Medal)</span>`;
+      : `<span>${state.playerName}</span> <span style="font-size:12px;color:var(--muted);font-weight:700;">(Complete 20 Levels for 1st Medal)</span>`;
 
     document.getElementById("nextMedalLabel").textContent = `Next Medal at Level ${nextMilestone}`;
     document.getElementById("nextMedalCounter").textContent = `${cycleProgress} / 20 Levels`;
@@ -2163,7 +2358,7 @@
     const trophyGrid = document.getElementById("milestoneTrophiesGrid");
     trophyGrid.innerHTML = "";
 
-    TWENTY_LEVEL_MEDALS.forEach(med => {
+    getMedalCatalog().forEach(med => {
       const earned = completed >= med.reqCompleted;
       const isEquipped = earned && state.equippedMedal === med.icon;
       const div = document.createElement("button");
@@ -2190,7 +2385,7 @@
   // 9. SIMPLE PARENT ZONE
   // ==========================================
   function giveParentCoins(amount, label) {
-    playCorrectSound();
+    playCoinSound();
     state.coins += amount;
     showToast(`+${amount} Coins (${label})`);
     persistState();
@@ -2216,6 +2411,8 @@
 
   function refreshAllUI() {
     syncActiveNameMedal();
+    const activeWorld = getWorldForLevel(state.unlockedLevel);
+
     document.getElementById("headerCoins").textContent = state.coins;
     document.getElementById("headerAvatar").textContent = state.avatarEmoji;
     document.getElementById("headerName").textContent = state.playerName;
@@ -2229,7 +2426,7 @@
     }
 
     document.getElementById("headerLevelMastery").textContent =
-      `Level ${state.unlockedLevel} • ${getMasteryTitle(state.unlockedLevel)}`;
+      `Level ${state.unlockedLevel} • ${activeWorld.displayTitle}`;
     document.getElementById("parentCurrentLvlText").textContent = state.unlockedLevel;
     document.getElementById("soundToggleBtn").textContent = state.soundEnabled ? "🔊" : "🔇";
 
