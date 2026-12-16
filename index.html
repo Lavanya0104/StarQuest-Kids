@@ -649,7 +649,6 @@
       line-height: 1;
     }
 
-    /* Completed Level Tile (World Colored + Gold Stars) */
     .lvl-tile.done.jungle {
       background: linear-gradient(160deg, #34d399, #059669);
       color: #ffffff;
@@ -671,7 +670,6 @@
       box-shadow: 0 5px 0 #1d4ed8, 0 8px 14px rgba(37, 99, 235, 0.24);
     }
 
-    /* Current Active Level Tile (Golden Crown Glow) */
     .lvl-tile.current {
       background: linear-gradient(160deg, #fde047 0%, #f59e0b 65%, #ea580c 100%);
       color: #ffffff;
@@ -685,7 +683,6 @@
       color: #b45309;
     }
 
-    /* Locked Level Tile (Frosted Shield) */
     .lvl-tile.locked {
       background: linear-gradient(160deg, #f1f5f9, #cbd5e1);
       color: #64748b;
@@ -755,11 +752,12 @@
 
     /* RUNNING GAME STAGE */
     .runner-stage-box {
-      background: #f8fafc;
-      border: 2px solid #e2e8f0;
-      border-radius: 20px;
+      background: #0f172a;
+      border: 2px solid #1e293b;
+      border-radius: 22px;
       padding: 12px;
       text-align: center;
+      color: #ffffff;
     }
 
     .game-meta {
@@ -768,13 +766,13 @@
       align-items: center;
       font-size: 12px;
       font-weight: 900;
-      color: var(--primary);
+      color: #e2e8f0;
       margin-bottom: 8px;
     }
 
     .timer-pill {
-      background: #fef3c7;
-      color: #b45309;
+      background: rgba(254, 243, 199, 0.18);
+      color: #fde047;
       padding: 4px 10px;
       border-radius: 999px;
       font-weight: 900;
@@ -782,8 +780,8 @@
     }
 
     .timer-pill.urgent {
-      background: #fee2e2;
-      color: #b91c1c;
+      background: #ef4444;
+      color: #ffffff;
       animation: pulseUrgent 0.6s infinite alternate;
     }
 
@@ -801,14 +799,14 @@
       justify-content: space-between;
       font-size: 11px;
       font-weight: 800;
-      color: var(--muted);
-      margin-bottom: 3px;
+      color: #cbd5e1;
+      margin-bottom: 4px;
     }
 
     .distance-track {
       width: 100%;
       height: 10px;
-      background: #e2e8f0;
+      background: rgba(255, 255, 255, 0.14);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -816,9 +814,9 @@
     .distance-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #10b981, #f59e0b);
+      background: linear-gradient(90deg, #22c55e, #fde047);
       border-radius: 999px;
-      transition: width 0.1s linear;
+      transition: width 0.08s linear;
     }
 
     .canvas-wrapper {
@@ -826,42 +824,83 @@
       width: 100%;
       border-radius: 18px;
       overflow: hidden;
-      border: 3px solid #cbd5e1;
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
-      touch-action: manipulation;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      touch-action: none;
     }
 
     #runnerCanvas {
       display: block;
       width: 100%;
-      height: 250px;
+      height: 245px;
       cursor: pointer;
+    }
+
+    .powerup-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pwr-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1.5px solid #334155;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .pwr-btn.active-pwr {
+      background: #065f46;
+      border-color: #34d399;
+      color: #ecfdf5;
     }
 
     .jump-controls-row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       margin-top: 10px;
     }
 
     .jump-big-btn {
-      flex: 2;
+      flex: 1.4;
       background: linear-gradient(135deg, #10b981, #059669);
       color: #ffffff;
       border: none;
-      border-radius: 16px;
-      padding: 13px;
-      font-size: 16px;
+      border-radius: 15px;
+      padding: 12px 10px;
+      font-size: 14px;
       font-weight: 900;
       box-shadow: 0 4px 0 #047857;
       cursor: pointer;
     }
 
-    .jump-big-btn:active {
+    .duck-big-btn {
+      flex: 1;
+      background: linear-gradient(135deg, #6366f1, #4338ca);
+      color: #ffffff;
+      border: none;
+      border-radius: 15px;
+      padding: 12px 10px;
+      font-size: 14px;
+      font-weight: 900;
+      box-shadow: 0 4px 0 #312e81;
+      cursor: pointer;
+    }
+
+    .jump-big-btn:active, .duck-big-btn:active {
       transform: translateY(2px);
     }
 
-    /* CELEBRATION & OUT OVERLAY */
+    /* CELEBRATION & RETRY OVERLAY */
     #celebrationOverlay {
       position: absolute;
       inset: 0;
@@ -1220,7 +1259,6 @@
 
   <!-- 3. MAIN APPLICATION -->
   <div id="mainApp">
-    <!-- Top Header -->
     <header class="top-bar">
       <div class="app-title-row">
         <div class="app-brand-name">
@@ -1243,7 +1281,7 @@
               <span class="player-name" id="headerName">Explorer</span>
               <span class="name-medal-pill" id="headerNameMedal" style="display: none;">🏅</span>
             </div>
-            <div class="player-sub" id="headerLevelMastery">Level 1 • Jungle World</div>
+            <div class="player-sub" id="headerLevelMastery">Level 1 • Jungle Adventure</div>
           </div>
         </div>
         <button type="button" class="edit-profile-mini-btn" onclick="openProfileEditor()">
@@ -1252,7 +1290,6 @@
       </div>
     </header>
 
-    <!-- Navigation Tabs -->
     <nav class="tab-bar">
       <button type="button" class="tab-btn active" onclick="switchTab('playPanel', this)">
         <span class="ic">🏃</span>Play
@@ -1268,10 +1305,9 @@
       </button>
     </nav>
 
-    <!-- Main Body -->
     <main class="screen-body">
 
-      <!-- PLAY TAB: 4-WORLD 20-LEVEL GRID + RUNNING GAME -->
+      <!-- PLAY TAB -->
       <section id="playPanel" class="tab-panel active">
         <div id="levelMapContainer">
           <div class="world-banner-card jungle" id="worldBannerCard">
@@ -1286,7 +1322,6 @@
 
           <div class="levels-20-grid" id="levels20Grid"></div>
 
-          <!-- Pagination Dots + Arrows (Supports 80+ Infinite Levels) -->
           <div class="pagination-bar">
             <button type="button" class="page-arrow-btn" id="prevPageBtn" onclick="changeMapPage(-1)">‹</button>
             <div class="pagination-dots" id="paginationDots"></div>
@@ -1294,17 +1329,17 @@
           </div>
         </div>
 
-        <!-- Active 60-Second Running Game Stage -->
+        <!-- ACTIVE RUNNING GAME STAGE -->
         <div id="miniGameStage" class="runner-stage-box" style="display: none;">
           <div class="game-meta">
-            <span id="activeLevelLabel">Level 1 • Jungle</span>
+            <span id="activeLevelLabel">Level 1 • 🌴</span>
             <span class="timer-pill" id="levelTimerText">⏱️ 60s</span>
             <span id="runCoinsCollected">🪙 +0</span>
           </div>
 
           <div class="distance-bar-wrap">
             <div class="distance-labels">
-              <span id="runTierLabel">🌱 Very Easy</span>
+              <span id="runTierLabel">🌱 Warmup</span>
               <span id="runDistanceText">0m / 300m 🏁</span>
             </div>
             <div class="distance-track">
@@ -1313,14 +1348,26 @@
           </div>
 
           <div class="canvas-wrapper">
-            <canvas id="runnerCanvas" width="420" height="250"></canvas>
+            <canvas id="runnerCanvas" width="420" height="245"></canvas>
+          </div>
+
+          <div class="powerup-strip">
+            <button type="button" class="pwr-btn" id="shieldPowerBtn" onclick="buyOrActivateShield()">
+              🛡️ Shield (15 🪙)
+            </button>
+            <button type="button" class="pwr-btn" id="magnetPowerBtn" onclick="buyOrActivateMagnet()">
+              🧲 Magnet (15 🪙)
+            </button>
           </div>
 
           <div class="jump-controls-row">
             <button type="button" class="jump-big-btn" id="jumpActionBtn">
-              ⬆️ TAP TO JUMP
+              ⬆️ JUMP / 2x
             </button>
-            <button type="button" class="btn btn-sm" style="background: #e2e8f0; color: #334155;" onclick="closeRunnerGame()">
+            <button type="button" class="duck-big-btn" id="duckActionBtn">
+              ⬇️ DUCK
+            </button>
+            <button type="button" class="btn btn-sm" style="background: #334155; color: #e2e8f0;" onclick="closeRunnerGame()">
               ⬅ Map
             </button>
           </div>
@@ -1359,7 +1406,7 @@
         </div>
       </section>
 
-      <!-- REWARDS TAB: EVERY 20 LEVELS MEDAL NEXT TO NAME -->
+      <!-- REWARDS TAB -->
       <section id="rewardsPanel" class="tab-panel">
         <div class="medal-showcase-banner">
           <div class="medal-name-preview" id="rewardsNamePreview">
@@ -1383,10 +1430,10 @@
       <section id="parentPanel" class="tab-panel">
         <div class="parent-card">
           <h4>⭐ Bonus Coins</h4>
-          <p style="font-size: 12px; color: var(--muted);">Add bonus coins for your child.</p>
+          <p style="font-size: 12px; color: var(--muted);">Add bonus coins for shields, magnets, or daily habits.</p>
           <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;">
-            <button type="button" class="btn btn-success btn-sm" onclick="giveParentCoins(10, 'Bonus')">+10 Coins</button>
-            <button type="button" class="btn btn-success btn-sm" onclick="giveParentCoins(25, 'Bonus')">+25 Coins</button>
+            <button type="button" class="btn btn-success btn-sm" onclick="giveParentCoins(15, 'Bonus')">+15 Coins</button>
+            <button type="button" class="btn btn-success btn-sm" onclick="giveParentCoins(30, 'Bonus')">+30 Coins</button>
           </div>
         </div>
 
@@ -1448,54 +1495,74 @@
     { id: "f4", emoji: "🌺", name: "Hibiscus", cat: "flower" }
   ];
 
-  // 4-World Cycle: Jungle -> Village -> Cute Spooky -> Space (Loops endlessly after Level 80!)
+  // Rich atmospheric palettes for Jungle -> Village -> Cute Spooky -> Space
   const WORLD_THEMES = [
     {
       key: "jungle",
       name: "Jungle Adventure",
       icon: "🌴",
-      skyTop: "#bae6fd",
-      skyBottom: "#dcfce7",
-      groundColor: "#15803d",
-      groundTop: "#22c55e",
+      skyTop: "#0ea5e9",
+      skyMid: "#38bdf8",
+      skyBottom: "#86efac",
+      hillBack: "#16a34a",
+      hillFront: "#15803d",
+      pathBase: "#78350f",
+      pathStripe: "#92400e",
+      pathEdge: "#4ade80",
       scenery: ["🌴", "🌿", "🌺", "🦜"],
-      obstacles: ["🪨", "🪵", "🦀", "🌵"],
+      groundObs: ["🪨", "🪵", "🌵", "🦀"],
+      highObs: ["🦜", "🐝"],
       collectible: "🍌"
     },
     {
       key: "village",
       name: "Sunny Village",
       icon: "🏡",
-      skyTop: "#fef08a",
-      skyBottom: "#fde68a",
-      groundColor: "#b45309",
-      groundTop: "#65a30d",
+      skyTop: "#f59e0b",
+      skyMid: "#fde047",
+      skyBottom: "#fef9c3",
+      hillBack: "#84cc16",
+      hillFront: "#4d7c0f",
+      pathBase: "#9a3412",
+      pathStripe: "#c2410c",
+      pathEdge: "#a3e635",
       scenery: ["🏡", "🌻", "🌳", "☁️"],
-      obstacles: ["🌾", "🚧", "🪣", "🦔"],
+      groundObs: ["🌾", "🚧", "🪣", "🦔"],
+      highObs: ["🕊️", "🎈"],
       collectible: "🍎"
     },
     {
       key: "spooky",
       name: "Cute Spooky Night",
       icon: "🎃",
-      skyTop: "#311042",
-      skyBottom: "#6b21a8",
-      groundColor: "#3b0764",
-      groundTop: "#9333ea",
+      skyTop: "#19082b",
+      skyMid: "#4c1d95",
+      skyBottom: "#7e22ce",
+      hillBack: "#3b0764",
+      hillFront: "#2e1065",
+      pathBase: "#1e1b4b",
+      pathStripe: "#312e81",
+      pathEdge: "#c084fc",
       scenery: ["🌕", "🏰", "✨", "🦇"],
-      obstacles: ["🎃", "👻", "🕸️", "🕯️"],
+      groundObs: ["🎃", "👻", "🕸️", "🕯️"],
+      highObs: ["🦇", "🦉"],
       collectible: "🍬"
     },
     {
       key: "space",
       name: "Cosmic Space",
       icon: "🚀",
-      skyTop: "#090d2e",
-      skyBottom: "#1e3a8a",
-      groundColor: "#1e1b4b",
-      groundTop: "#38bdf8",
+      skyTop: "#030712",
+      skyMid: "#0f172a",
+      skyBottom: "#1d4ed8",
+      hillBack: "#1e1b4b",
+      hillFront: "#172554",
+      pathBase: "#0f172a",
+      pathStripe: "#1e293b",
+      pathEdge: "#38bdf8",
       scenery: ["🪐", "⭐", "🌙", "🛸"],
-      obstacles: ["☄️", "🛰️", "👾", "🔮"],
+      groundObs: ["☄️", "👾", "🔮", "🪨"],
+      highObs: ["🛸", "🛰️"],
       collectible: "⭐"
     }
   ];
@@ -1509,14 +1576,14 @@
     { label: "+1 Level!", coins: 10, levelBoost: 1 }
   ];
 
-  const STORAGE_KEY = "starquest_kids_runner_v6";
+  const STORAGE_KEY = "starquest_kids_runner_v7";
 
   let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
     profileCompleted: false,
     playerName: "Explorer",
     avatarEmoji: "🦁",
     unlockedLevel: 1,
-    coins: 20,
+    coins: 25,
     lastDailyRewardTime: 0,
     dailyStreakCount: 0,
     soundEnabled: true,
@@ -1536,15 +1603,20 @@
   let runnerAnimId = null;
   let runnerActive = false;
 
-  let playerObj = { x: 64, y: 175, vy: 0, width: 34, height: 34, grounded: true, jumpCount: 0 };
+  const GROUND_Y = 202;
+  let playerObj = { x: 66, y: GROUND_Y - 34, vy: 0, width: 34, height: 34, grounded: true, jumpCount: 0, ducking: false };
   let obstaclesList = [];
   let itemsList = [];
   let sceneryList = [];
+  let particlesList = [];
+  let pathOffset = 0;
   let distanceTraveled = 0;
   let targetDistance = 300;
-  let runSpeed = 4.2;
+  let runSpeed = 4.4;
   let runBonusCoins = 0;
-  let spawnCooldown = 0;
+  let spawnCooldown = 40;
+  let shieldActive = false;
+  let magnetFramesLeft = 0;
   let currentWorld = WORLD_THEMES[0];
 
   // ==========================================
@@ -1574,11 +1646,15 @@
   function playPopSound() { playTone(580, "sine", 0.09, 0, 0.12); }
   function playJumpSound() {
     playTone(360, "sine", 0.11, 0, 0.14);
-    playTone(540, "sine", 0.12, 0.05, 0.12);
+    playTone(560, "sine", 0.12, 0.05, 0.12);
   }
   function playCoinSound() {
     playTone(784, "triangle", 0.09, 0, 0.14);
     playTone(1046.5, "triangle", 0.14, 0.06, 0.14);
+  }
+  function playShieldBlockSound() {
+    playTone(440, "square", 0.12, 0, 0.1);
+    playTone(660, "triangle", 0.14, 0.07, 0.12);
   }
   function playWrongSound() { playTone(190, "sawtooth", 0.22, 0, 0.14); }
   function playTickSound() { playTone(880, "sine", 0.05, 0, 0.06); }
@@ -1601,7 +1677,7 @@
     refreshAllUI();
   }
 
-  // World & Difficulty Helpers (Works infinitely beyond Level 80!)
+  // World & Difficulty Curve (Welcoming early, brisk & engaging for older kids/adults)
   function getWorldForPage(pageNum) {
     const idx = (pageNum - 1) % WORLD_THEMES.length;
     const cycle = Math.floor((pageNum - 1) / WORLD_THEMES.length);
@@ -1618,43 +1694,41 @@
   }
 
   function getLevelConfig(lvl) {
-    const withinWorld = ((lvl - 1) % 20) + 1; // 1 to 20 inside each world
+    const withinWorld = ((lvl - 1) % 20) + 1;
     const cycle = Math.floor((lvl - 1) / 80);
 
-    let tierName = "🌱 Very Easy";
-    let baseSpeed = 4.0;
-    let dist = 280;
-    let gapFrames = 88;
+    let tierName = "🌱 Warmup";
+    let baseSpeed = 4.3;
+    let dist = 300;
+    let gapFrames = 80;
 
     if (withinWorld >= 6 && withinWorld <= 10) {
-      tierName = "☀️ Easy";
-      baseSpeed = 4.7;
-      dist = 350;
-      gapFrames = 78;
-    } else if (withinWorld >= 11 && withinWorld <= 15) {
-      tierName = "⚡ Medium";
-      baseSpeed = 5.5;
-      dist = 430;
+      tierName = "⚡ Brisk";
+      baseSpeed = 5.1;
+      dist = 370;
       gapFrames = 68;
+    } else if (withinWorld >= 11 && withinWorld <= 15) {
+      tierName = "🔥 Fast Lane";
+      baseSpeed = 6.0;
+      dist = 450;
+      gapFrames = 56;
     } else if (withinWorld >= 16) {
-      tierName = "🔥 Pro Run";
-      baseSpeed = 6.3;
-      dist = 520;
-      gapFrames = 58;
+      tierName = "👑 Master Run";
+      baseSpeed = 6.9;
+      dist = 540;
+      gapFrames = 46;
     }
 
-    // Gentle step-up within every 5 levels + infinite cycle scaling
-    const fineStep = ((withinWorld - 1) % 5) * 0.14;
+    const fineStep = ((withinWorld - 1) % 5) * 0.15;
     return {
       withinWorld,
       tierName,
-      speed: baseSpeed + fineStep + (cycle * 0.45),
-      targetDistance: dist + (((withinWorld - 1) % 5) * 15),
-      gapFrames: Math.max(46, gapFrames - (cycle * 4))
+      speed: baseSpeed + fineStep + (cycle * 0.5),
+      targetDistance: dist + (((withinWorld - 1) % 5) * 18),
+      gapFrames: Math.max(38, gapFrames - (cycle * 4))
     };
   }
 
-  // Every 20 Levels Medal Logic (Supports 20, 40, 60, 80, 100, 120...)
   function getCompletedLevelsCount() {
     return Math.max(0, state.unlockedLevel - 1);
   }
@@ -1706,7 +1780,7 @@
     const timer = setInterval(() => {
       pct += 5;
       fillEl.style.width = pct + "%";
-      if (pct === 45) statusEl.textContent = "Building Jungle, Village & Space tracks...";
+      if (pct === 45) statusEl.textContent = "Loading worlds & power-ups...";
       if (pct === 80) statusEl.textContent = "Ready to run!";
       if (pct >= 100) {
         clearInterval(timer);
@@ -1803,7 +1877,7 @@
     }
   }
 
-  // 4. ATTRACTIVE 20-LEVEL WORLD MAP + INFINITE PAGINATION
+  // 4. 20-LEVEL WORLD MAP + INFINITE PAGINATION
   function changeMapPage(delta) {
     const maxAccessiblePage = Math.max(4, getPageForLevel(state.unlockedLevel));
     const target = currentMapPage + delta;
@@ -1895,25 +1969,107 @@
   }
 
   // ==========================================
-  // 5. RUNNING GAME ENGINE (JUNGLE / VILLAGE / SPOOKY / SPACE)
+  // 5. RUNNING GAME ENGINE + POWER-UPS + DUCK
   // ==========================================
   const canvas = document.getElementById("runnerCanvas");
   const ctx = canvas.getContext("2d");
-  const GROUND_Y = 205;
 
-  function triggerJump() {
-    if (!runnerActive) return;
-    if (playerObj.jumpCount < 2) {
-      playerObj.vy = playerObj.jumpCount === 0 ? -11.8 : -10.2;
-      playerObj.grounded = false;
-      playerObj.jumpCount++;
-      playJumpSound();
+  function spawnParticles(x, y, color, count = 8) {
+    for (let i = 0; i < count; i++) {
+      particlesList.push({
+        x,
+        y,
+        vx: (Math.random() - 0.5) * 5,
+        vy: -Math.random() * 4 - 1,
+        life: 24,
+        color
+      });
     }
   }
 
+  function triggerJump() {
+    if (!runnerActive) return;
+    playerObj.ducking = false;
+    if (playerObj.jumpCount < 2) {
+      playerObj.vy = playerObj.jumpCount === 0 ? -12.0 : -10.5;
+      playerObj.grounded = false;
+      playerObj.jumpCount++;
+      playJumpSound();
+      spawnParticles(playerObj.x + 12, playerObj.y + playerObj.height, "#fde047", 6);
+    }
+  }
+
+  function setDuckState(isDuck) {
+    if (!runnerActive) return;
+    if (isDuck && !playerObj.grounded) {
+      // Fast-fall slam when pressed mid-air
+      playerObj.vy = Math.max(playerObj.vy + 7, 10);
+    }
+    playerObj.ducking = isDuck && playerObj.grounded;
+  }
+
+  function buyOrActivateShield() {
+    if (!runnerActive) return;
+    if (shieldActive) {
+      showToast("🛡️ Shield is already active!");
+      return;
+    }
+    if (state.coins < 15) {
+      showToast("Need 15 Coins for Shield!");
+      return;
+    }
+    state.coins -= 15;
+    shieldActive = true;
+    playCoinSound();
+    updatePowerUpButtons();
+    persistState();
+    showToast("🛡️ Shield ON! Blocks 1 obstacle hit.");
+  }
+
+  function buyOrActivateMagnet() {
+    if (!runnerActive) return;
+    if (state.coins < 15) {
+      showToast("Need 15 Coins for Magnet!");
+      return;
+    }
+    state.coins -= 15;
+    magnetFramesLeft = 480; // ~8 seconds at 60fps
+    playCoinSound();
+    updatePowerUpButtons();
+    persistState();
+    showToast("🧲 Magnet ON! Pulling nearby coins & treats.");
+  }
+
+  function updatePowerUpButtons() {
+    const sBtn = document.getElementById("shieldPowerBtn");
+    const mBtn = document.getElementById("magnetPowerBtn");
+    sBtn.className = "pwr-btn" + (shieldActive ? " active-pwr" : "");
+    sBtn.textContent = shieldActive ? "🛡️ Shield Active" : "🛡️ Shield (15 🪙)";
+
+    mBtn.className = "pwr-btn" + (magnetFramesLeft > 0 ? " active-pwr" : "");
+    mBtn.textContent = magnetFramesLeft > 0
+      ? `🧲 Magnet (${Math.ceil(magnetFramesLeft / 60)}s)`
+      : "🧲 Magnet (15 🪙)";
+  }
+
+  // Touch swipe up/down on canvas + buttons
+  let touchStartY = 0;
   canvas.addEventListener("pointerdown", (e) => {
     e.preventDefault();
+    touchStartY = e.clientY;
     triggerJump();
+  });
+
+  canvas.addEventListener("pointermove", (e) => {
+    if (!runnerActive || !touchStartY) return;
+    if (e.clientY - touchStartY > 28) {
+      setDuckState(true);
+    }
+  });
+
+  canvas.addEventListener("pointerup", () => {
+    touchStartY = 0;
+    setDuckState(false);
   });
 
   document.getElementById("jumpActionBtn").addEventListener("pointerdown", (e) => {
@@ -1921,10 +2077,28 @@
     triggerJump();
   });
 
+  const duckBtn = document.getElementById("duckActionBtn");
+  duckBtn.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    setDuckState(true);
+  });
+  duckBtn.addEventListener("pointerup", () => setDuckState(false));
+  duckBtn.addEventListener("pointerleave", () => setDuckState(false));
+
   window.addEventListener("keydown", (e) => {
-    if ((e.code === "Space" || e.code === "ArrowUp") && runnerActive) {
+    if (!runnerActive) return;
+    if (e.code === "Space" || e.code === "ArrowUp") {
       e.preventDefault();
       triggerJump();
+    } else if (e.code === "ArrowDown" || e.code === "KeyS") {
+      e.preventDefault();
+      setDuckState(true);
+    }
+  });
+
+  window.addEventListener("keyup", (e) => {
+    if (e.code === "ArrowDown" || e.code === "KeyS") {
+      setDuckState(false);
     }
   });
 
@@ -1938,15 +2112,19 @@
     targetDistance = cfg.targetDistance;
     distanceTraveled = 0;
     runBonusCoins = 0;
-    spawnCooldown = 45;
+    spawnCooldown = 38;
+    shieldActive = false;
+    magnetFramesLeft = 0;
+    pathOffset = 0;
 
-    playerObj = { x: 64, y: GROUND_Y - 34, vy: 0, width: 34, height: 34, grounded: true, jumpCount: 0 };
+    playerObj = { x: 66, y: GROUND_Y - 34, vy: 0, width: 34, height: 34, grounded: true, jumpCount: 0, ducking: false };
     obstaclesList = [];
     itemsList = [];
+    particlesList = [];
     sceneryList = [
-      { x: 110, y: 65, icon: currentWorld.scenery[0] },
-      { x: 260, y: 52, icon: currentWorld.scenery[1] },
-      { x: 390, y: 74, icon: currentWorld.scenery[2] }
+      { x: 95, y: 68, icon: currentWorld.scenery[0] },
+      { x: 235, y: 54, icon: currentWorld.scenery[1] },
+      { x: 375, y: 74, icon: currentWorld.scenery[2] }
     ];
 
     document.getElementById("levelMapContainer").style.display = "none";
@@ -1954,6 +2132,7 @@
     document.getElementById("activeLevelLabel").textContent = `Level ${playingLevel} • ${currentWorld.icon}`;
     document.getElementById("runTierLabel").textContent = cfg.tierName;
     document.getElementById("runCoinsCollected").textContent = "🪙 +0";
+    updatePowerUpButtons();
 
     startLevelTimer();
     runnerActive = true;
@@ -2010,23 +2189,31 @@
 
     const cfg = getLevelConfig(playingLevel);
 
-    // Update Distance toward Finish Flag
-    distanceTraveled += runSpeed * 0.14;
+    distanceTraveled += runSpeed * 0.145;
+    pathOffset = (pathOffset + runSpeed) % 48;
+
+    if (magnetFramesLeft > 0) {
+      magnetFramesLeft--;
+      if (magnetFramesLeft % 60 === 0) updatePowerUpButtons();
+    }
+
     const pct = Math.min(100, Math.round((distanceTraveled / targetDistance) * 100));
     document.getElementById("runDistanceBar").style.width = pct + "%";
     document.getElementById("runDistanceText").textContent = `${Math.min(targetDistance, Math.floor(distanceTraveled))}m / ${targetDistance}m 🏁`;
 
-    // Player Jump Physics
-    playerObj.vy += 0.62;
+    // Gravity & Jump Physics
+    playerObj.vy += 0.65;
     playerObj.y += playerObj.vy;
     if (playerObj.y >= GROUND_Y - playerObj.height) {
       playerObj.y = GROUND_Y - playerObj.height;
       playerObj.vy = 0;
       playerObj.grounded = true;
       playerObj.jumpCount = 0;
+    } else {
+      playerObj.ducking = false;
     }
 
-    // Parallax Background Scenery
+    // Parallax Scenery
     sceneryList.forEach(sc => {
       sc.x -= runSpeed * 0.35;
       if (sc.x < -40) {
@@ -2035,61 +2222,98 @@
       }
     });
 
-    // Spawn Obstacles & Collectibles (Stop spawning right before Finish Line)
+    // Spawn Ground or High Obstacles + Collectibles
     spawnCooldown--;
     if (spawnCooldown <= 0 && distanceTraveled < targetDistance - 35) {
-      const obsPoolSize = Math.min(currentWorld.obstacles.length, Math.ceil(cfg.withinWorld / 5));
-      const obsIcon = currentWorld.obstacles[Math.floor(Math.random() * obsPoolSize)];
-      const isFlying = cfg.withinWorld >= 12 && Math.random() < 0.28;
+      const allowHigh = cfg.withinWorld >= 6 && Math.random() < 0.32;
+      if (allowHigh) {
+        const hIcon = currentWorld.highObs[Math.floor(Math.random() * currentWorld.highObs.length)];
+        // High obstacle sits at head height: standers hit it, duckers pass cleanly underneath!
+        obstaclesList.push({
+          x: canvas.width + 20,
+          y: GROUND_Y - 56,
+          w: 26,
+          h: 22,
+          icon: hIcon,
+          isHigh: true
+        });
+      } else {
+        const poolSize = Math.min(currentWorld.groundObs.length, Math.max(2, Math.ceil(cfg.withinWorld / 4)));
+        const gIcon = currentWorld.groundObs[Math.floor(Math.random() * poolSize)];
+        obstaclesList.push({
+          x: canvas.width + 20,
+          y: GROUND_Y - 28,
+          w: 26,
+          h: 26,
+          icon: gIcon,
+          isHigh: false
+        });
+      }
 
-      obstaclesList.push({
-        x: canvas.width + 20,
-        y: isFlying ? GROUND_Y - 76 : GROUND_Y - 28,
-        w: 26,
-        h: 26,
-        icon: obsIcon
-      });
-
-      // Spawn a collectible coin/fruit above or after obstacle
       itemsList.push({
-        x: canvas.width + 45,
-        y: isFlying ? GROUND_Y - 32 : GROUND_Y - 78,
-        icon: Math.random() < 0.5 ? "🪙" : currentWorld.collectible,
+        x: canvas.width + 48,
+        y: allowHigh ? GROUND_Y - 28 : GROUND_Y - 82,
+        icon: Math.random() < 0.55 ? "🪙" : currentWorld.collectible,
         collected: false
       });
 
-      spawnCooldown = cfg.gapFrames + Math.floor(Math.random() * 24);
+      spawnCooldown = cfg.gapFrames + Math.floor(Math.random() * 20);
     }
 
-    // Move Obstacles & Check Hitbox
+    // Effective player hitbox (shorter when ducking)
+    const pTop = playerObj.ducking ? playerObj.y + 14 : playerObj.y + 5;
+    const pBottom = playerObj.y + playerObj.height - 3;
+    const pLeft = playerObj.x + 6;
+    const pRight = playerObj.x + playerObj.width - 6;
+
+    // Obstacle Check
     for (let i = obstaclesList.length - 1; i >= 0; i--) {
       const ob = obstaclesList[i];
       ob.x -= runSpeed;
 
-      // Forgiving kid-friendly collision box
-      const hitX = playerObj.x + 7 < ob.x + ob.w - 4 && playerObj.x + playerObj.width - 7 > ob.x + 4;
-      const hitY = playerObj.y + 6 < ob.y + ob.h - 4 && playerObj.y + playerObj.height - 4 > ob.y + 4;
+      const hitX = pLeft < ob.x + ob.w - 4 && pRight > ob.x + 4;
+      const hitY = pTop < ob.y + ob.h - 3 && pBottom > ob.y + 3;
 
       if (hitX && hitY) {
-        handleRunnerOut("💥 Oops! Hit an Obstacle!", `Watch out for ${ob.icon} and tap to jump over!`);
+        if (shieldActive) {
+          shieldActive = false;
+          playShieldBlockSound();
+          spawnParticles(ob.x + 12, ob.y + 12, "#38bdf8", 12);
+          obstaclesList.splice(i, 1);
+          updatePowerUpButtons();
+          showToast("🛡️ Shield saved your run!");
+          continue;
+        }
+        handleRunnerOut("💥 Obstacle Hit!", `Watch out for ${ob.icon} — Jump or Duck in time!`);
         return;
       }
 
       if (ob.x < -40) obstaclesList.splice(i, 1);
     }
 
-    // Move Collectibles & Check Pickup
+    // Collectibles Check (with optional Magnet pull)
     for (let i = itemsList.length - 1; i >= 0; i--) {
       const it = itemsList[i];
       it.x -= runSpeed;
 
+      if (magnetFramesLeft > 0 && !it.collected) {
+        const dx = (playerObj.x + 16) - it.x;
+        const dy = (playerObj.y + 16) - it.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 135) {
+          it.x += (dx / Math.max(1, dist)) * 6.5;
+          it.y += (dy / Math.max(1, dist)) * 6.5;
+        }
+      }
+
       if (!it.collected) {
         const dx = (playerObj.x + 17) - (it.x + 12);
         const dy = (playerObj.y + 17) - (it.y + 12);
-        if (Math.hypot(dx, dy) < 30) {
+        if (Math.hypot(dx, dy) < 31) {
           it.collected = true;
           runBonusCoins += 1;
           playCoinSound();
+          spawnParticles(it.x + 12, it.y + 12, "#fde047", 6);
           document.getElementById("runCoinsCollected").textContent = `🪙 +${runBonusCoins}`;
         }
       }
@@ -2097,10 +2321,18 @@
       if (it.x < -40 || it.collected) itemsList.splice(i, 1);
     }
 
-    // Draw Frame
+    // Update Particles
+    for (let i = particlesList.length - 1; i >= 0; i--) {
+      const pt = particlesList[i];
+      pt.x += pt.vx;
+      pt.y += pt.vy;
+      pt.vy += 0.22;
+      pt.life--;
+      if (pt.life <= 0) particlesList.splice(i, 1);
+    }
+
     drawRunnerScene();
 
-    // Check Finish Flag Destiny!
     if (distanceTraveled >= targetDistance) {
       finishLevelWithCelebration();
       return;
@@ -2110,12 +2342,36 @@
   }
 
   function drawRunnerScene() {
-    // Sky Gradient
+    // Multi-stop rich sky
     const grad = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
     grad.addColorStop(0, currentWorld.skyTop);
+    grad.addColorStop(0.55, currentWorld.skyMid);
     grad.addColorStop(1, currentWorld.skyBottom);
     ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, canvas.width, GROUND_Y);
+
+    // Distant rolling hills for depth
+    ctx.fillStyle = currentWorld.hillBack;
+    ctx.beginPath();
+    ctx.moveTo(0, GROUND_Y);
+    for (let x = 0; x <= canvas.width + 60; x += 60) {
+      const waveY = GROUND_Y - 34 - Math.sin((x + pathOffset * 0.5) * 0.025) * 14;
+      ctx.lineTo(x, waveY);
+    }
+    ctx.lineTo(canvas.width, GROUND_Y);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = currentWorld.hillFront;
+    ctx.beginPath();
+    ctx.moveTo(0, GROUND_Y);
+    for (let x = 0; x <= canvas.width + 60; x += 60) {
+      const waveY = GROUND_Y - 16 - Math.cos((x + pathOffset) * 0.035) * 8;
+      ctx.lineTo(x, waveY);
+    }
+    ctx.lineTo(canvas.width, GROUND_Y);
+    ctx.closePath();
+    ctx.fill();
 
     // Scenery Icons
     ctx.font = "28px serif";
@@ -2123,13 +2379,19 @@
       ctx.fillText(sc.icon, sc.x, sc.y);
     });
 
-    // Ground Track
-    ctx.fillStyle = currentWorld.groundColor;
+    // Ground Track + Scrolling Lane Dashes
+    ctx.fillStyle = currentWorld.pathBase;
     ctx.fillRect(0, GROUND_Y, canvas.width, canvas.height - GROUND_Y);
-    ctx.fillStyle = currentWorld.groundTop;
-    ctx.fillRect(0, GROUND_Y, canvas.width, 8);
 
-    // Finish Flag when close to Destiny
+    ctx.fillStyle = currentWorld.pathEdge;
+    ctx.fillRect(0, GROUND_Y, canvas.width, 6);
+
+    ctx.fillStyle = currentWorld.pathStripe;
+    for (let x = -pathOffset; x < canvas.width + 48; x += 48) {
+      ctx.fillRect(x, GROUND_Y + 18, 26, 5);
+    }
+
+    // Finish Flag near Destiny
     const remaining = targetDistance - distanceTraveled;
     if (remaining <= 65) {
       const flagX = playerObj.x + (remaining * 5.2);
@@ -2149,15 +2411,42 @@
       ctx.fillText(ob.icon, ob.x, ob.y + 24);
     });
 
-    // Kid's Chosen Runner Avatar (Flipped horizontally so it faces right ->)
+    // Ground Shadow under Runner
+    const heightAboveGround = Math.max(0, (GROUND_Y - playerObj.height) - playerObj.y);
+    const shadowScale = Math.max(0.35, 1 - heightAboveGround / 120);
+    ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
+    ctx.beginPath();
+    ctx.ellipse(playerObj.x + 17, GROUND_Y + 3, 15 * shadowScale, 4 * shadowScale, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Kid's Chosen Runner Avatar (Squashes slightly when ducking)
     ctx.save();
+    const scaleY = playerObj.ducking ? 0.65 : 1.0;
+    const scaleX = playerObj.ducking ? 1.15 : 1.0;
     ctx.translate(playerObj.x + playerObj.width / 2, playerObj.y + playerObj.height / 2);
-    ctx.scale(-1, 1);
+    ctx.scale(-scaleX, scaleY);
     ctx.font = "34px serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(state.avatarEmoji, 0, 0);
     ctx.restore();
+
+    // Shield Bubble Aura
+    if (shieldActive) {
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(playerObj.x + 17, playerObj.y + 17, 24, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Particles
+    particlesList.forEach(pt => {
+      ctx.fillStyle = pt.color;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
   }
 
   function handleRunnerOut(title, subtitle) {
